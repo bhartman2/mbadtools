@@ -52,7 +52,7 @@ mbadtools_conflicts = function (only = NULL)
   conflicts <- purrr::keep(objs, ~length(.x) > 1)
   tidy_names <- paste0("package:", mbadtools_packages())
   conflicts <- purrr::keep(conflicts, ~any(.x %in% tidy_names))
-  conflict_funs <- purrr::imap(conflicts, tidyverse::confirm_conflict)
+  conflict_funs <- purrr::imap(conflicts, confirm_conflict)
   conflict_funs <- purrr::compact(conflict_funs)
   structure(conflict_funs, class = "mbadtools_conflicts")
 }
