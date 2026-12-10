@@ -7,9 +7,10 @@ core_packages <- c(
   "skimr",
   "GGally", 
   "gt",
-  "patchwork",
-  "lmtest",
   "ggh4x",
+  "car",
+  "lmtest",
+  "patchwork",
   "bvartools",
   "vars",
   "vip",
@@ -50,6 +51,13 @@ core_packages_display <- function() {
       dplyr::filter,
       vip::vi,
       pdp::partial,
+      patchwork::area,
+      vars::fevd,
+      vars::irf,
+      recipes::step,
+      recipes::update,
+      pre::explain,
+      strucchange::boundary,
       .quiet=TRUE)
   
   needed <- core_unloaded() 

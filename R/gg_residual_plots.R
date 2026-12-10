@@ -43,82 +43,102 @@
 gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
   
   fit = .data
-  
+  itemnumbers = 1:10
+  itemcodes = c("RF","QQ","CD","RH","CH",
+                "HI", "B", "YP", "TT", "IH")
+
   if (inherits(fit, "lm")) {
     afit = fit %>% broom::augment()
   } else if (inherits(fit, "_lm")) { # doesnt work without new_data argument
     if(is.null(new_data)) stop("parsnip model must have new_data.")
     afit = fit %>% parsnip::augment(new_data = new_data) %>%
-      relocate(starts_with("."), .after=last_col()) %>% 
-      rename(.fitted = .pred) %>% 
-      mutate(.std.resid = scale(.resid))
+      dplyr::relocate(starts_with("."), .after=last_col()) %>% 
+      dplyr::rename(.fitted = .pred) %>% 
+      dplyr::mutate(.std.resid = scale(.resid))
   } else{
     stop("Unknown class.")
   }
   
+  itemPlots = c()
+
   # item 1
-  gRF = ggplot2::ggplot(afit, ggplot2::aes(x = .fitted, y = .resid)) +
-    ggplot2::geom_point() +
-    ggplot2::geom_hline(ggplot2::aes(yintercept=0), linetype="dashed")+
-    ggplot2::geom_smooth(method="loess", se = FALSE, formula='y~x') +
-  # gRF = ggplot2::ggplot(afit,
-  #                   ggplot2::aes(x = .fitted, y = .resid)) +
-  #   ggplot2::geom_point() +
-  #   ggplot2::geom_hline(ggplot2::aes(yintercept=0), linetype="dashed")+
-  #   ggplot2::geom_smooth(method="loess", se = FALSE, formula='y~x') +
-    ggplot2::labs(title="Residuals vs Fitted",
+  if (1 %in% items) {
+    gRF = ggplot2::ggplot(afit, ggplot2::aes(x = .fitted, y = .resid)) +
+      ggplot2::geom_point() +
+      ggplot2::geom_hline(ggplot2::aes(yintercept=0), linetype="dashed")+
+      ggplot2::geom_smooth(method="loess", se = FALSE, formula='y~x') +
+      ggplot2::labs(title="Residuals vs Fitted",
          x = "Fitted value", y = "Residual")
-  
+    itemPlots[[1]] = gRF
+  }
+
   # item 2
-  gQQ = ggplot2::ggplot(afit, 
+  if (2 %in% items) {
+    gQQ = ggplot2::ggplot(afit, 
                         ggplot2::aes(sample = .std.resid)) +
-    ggplot2::geom_qq() +
-    ggplot2::geom_qq_line(linetype="dashed") +
-    ggplot2::labs(title = "Normal Q-Q",
-         x = "Theoretical quantiles", 
-         y = "Observed quantiles")
+        ggplot2::geom_qq() +
+        ggplot2::geom_qq_line(linetype="dashed") +
+        ggplot2::labs(title = "Normal Q-Q",
+            x = "Theoretical quantiles", 
+            y = "Observed quantiles")
+    itemPlots[[2]] = gQQ
+  } 
   
   # item 3 "ls"
-  gSL = ggplot2::ggplot(afit, 
-                        ggplot2::aes(x = .fitted, 
-                                     y = sqrt(abs(.std.resid)))) +
-    ggplot2::geom_point() +
-    ggplot2::geom_smooth(method="loess", se = FALSE, formula='y~x') +
-    ggplot2::labs(title="Scale-Location",
-         x = "Fitted value", 
-         y = expression(sqrt(abs("Standard Residual")))
-    )
+  if (3 %in% items) {
+    gSL = ggplot2::ggplot(afit, 
+                          ggplot2::aes(x = .fitted, 
+                                      y = sqrt(abs(.std.resid)))) +
+      ggplot2::geom_point() +
+      ggplot2::geom_smooth(method="loess", se = FALSE, formula='y~x') +
+      ggplot2::labs(title="Scale-Location",
+          x = "Fitted value", 
+          y = expression(sqrt(abs("Standard Residual")))
+      )
+    itemPlot[[3]] = gSL
+  }
+
   # item 4 "cookd"
-  gCD = ggplot2::ggplot(afit,
+   if (4 %in% items) {
+     gCD = ggplot2::ggplot(afit,
                         ggplot2::aes(x = seq_along(.cooksd), y = .cooksd)) +
-    ggplot2::geom_col() +
-    ggplot2::labs(title="Cook's Distance",
-         x = "Obs number", 
-         y = "Cook's distance")
+            ggplot2::geom_col() +
+            ggplot2::labs(title="Cook's Distance",
+                x = "Obs number", 
+                y = "Cook's distance")
+    itemPlot[[4]] = gCD
+    } 
   
   # item 5 "lev"
-  gRH = ggplot2::ggplot(afit, 
-                        ggplot2::aes(x=.hat, y = .std.resid))+
-    ggplot2::geom_point() +
-    ggplot2::geom_hline(ggplot2::aes(yintercept=0), linetype="dashed")+
-    ggplot2::geom_smooth(method="loess", se = FALSE, formula='y~x') +
-    ggplot2::labs(title="Residuals vs Leverage",
-         x = "Leverage", 
-         y = "Standardized Residuals")
+  if (5 %in% items) {
+    gRH = ggplot2::ggplot(afit, 
+                          ggplot2::aes(x=.hat, y = .std.resid))+
+      ggplot2::geom_point() +
+      ggplot2::geom_hline(ggplot2::aes(yintercept=0), linetype="dashed")+
+      ggplot2::geom_smooth(method="loess", se = FALSE, formula='y~x') +
+      ggplot2::labs(title="Residuals vs Leverage",
+          x = "Leverage", 
+          y = "Standardized Residuals")
+    itemPlots[[5]] =gRH
+    }
   
   # item 6 "cookl"
-  gCH = ggplot2::ggplot(afit, ggplot2::aes(x = .hat/(1-.hat), y = .cooksd)) +
+  if( 6 %in% items) {
+    gCH = ggplot2::ggplot(afit, ggplot2::aes(x = .hat/(1-.hat), y = .cooksd)) +
     ggplot2::geom_point() +
     ggplot2::labs(title="Cook's Distance vs Leverage/(1-Leverage)",
          x = "Leverage/(1-Leverage)", 
          y = "Cook's distance")
   
-  lapply(0:7, 
+    lapply(0:7, 
          function(i) gCH <<- gCH + 
            ggplot2::geom_abline(aes(slope=i, intercept=0), linetype="dashed") )
-  
+    itemPlots[[6]] = gCH
+  }
+    
   # item 7 "hist"
-  gHI =  ggplot2::ggplot(afit) +
+  if (7 %in% items) {
+    gHI =  ggplot2::ggplot(afit) +
     ggplot2::geom_histogram(
       ggplot2::aes(x=.std.resid,
                    y=ggplot2::after_stat(density)), 
@@ -130,56 +150,70 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
     ggplot2::labs(title="Histogram of Residuals",
          x="Residuals",
          y="Density")
+    itemPlots[[7]] = gHI
+  }
   
   # item 0 "bl"
-  gB = GGally::ggally_blank()
+  if (0 %in% items) {
+    gB = GGally::ggally_blank()
+    itemPlots[[0]] = gB
+  }
   
   # item 8 "yvp"
-  nm = ifelse(colnames(afit)[1] == ".rownames", 
-              colnames(afit)[2], 
-              colnames(afit)[1])
-  response = dplyr::pull(afit,nm)
-  fitted = dplyr::pull(afit, .fitted)
-  gYP =  ggplot2::ggplot(afit) +
-    ggplot2::geom_point(
-      ggplot2::aes(x=response, y=.fitted) ) +
-    ggplot2::geom_abline(ggplot2::aes(slope=1, intercept=0),
-                         color="red") +
-    ggplot2::labs(title=paste0(nm," vs Fitted"),
-                  x=nm,
-                  y="Fitted")
+  if (0 %in% items) {
+    nm = ifelse(colnames(afit)[1] == ".rownames", 
+                colnames(afit)[2], 
+                colnames(afit)[1])
+    response = dplyr::pull(afit,nm)
+    fitted = dplyr::pull(afit, .fitted)
+    gYP =  ggplot2::ggplot(afit) +
+      ggplot2::geom_point(
+        ggplot2::aes(x=response, y=.fitted) ) +
+      ggplot2::geom_abline(ggplot2::aes(slope=1, intercept=0),
+                          color="red") +
+      ggplot2::labs(title=paste0(nm," vs Fitted"),
+                    x=nm,
+                    y="Fitted")
+    itemplots[[8]] = "YP"
+  }
   
   
   # item 9 "Tukey test"
-  gTT = GGally::ggally_blank()
-  if(9 %in% items) {
-    J = Tukey_test(.data)
-    gTT = patchwork::wrap_table(J)
+  if (9 %in% items) {
+    gTT = GGally::ggally_blank()
+    if(9 %in% items) {
+      J = Tukey_test(.data)
+      gTT = patchwork::wrap_table(J)
+    itemPlots[[9]] = gTT
+    }
   }
 
   # item 10 'index vs hat'
-  afiti = dplyr::mutate(afit, ind = 1:nrow(afit))
-  maxind = dplyr::slice(
-    dplyr::arrange(afiti, dplyr::desc(.hat)),
-    1:3)
-  gIH = ggplot2::ggplot(afiti) +
-    ggplot2::geom_point(ggplot2::aes(ind, .hat)) +
-    ggplot2::geom_text(data=maxind, 
-      ggplot2::aes(x=ind, y=.hat, label=ind)) +
-    ggplot2::labs(title="Leverage vs Index",
+  if (10 %in% items){
+      afiti = dplyr::mutate(afit, ind = 1:nrow(afit))
+      maxind = dplyr::slice(
+        dplyr::arrange(afiti, dplyr::desc(.hat)),
+        1:3)
+    gIH = ggplot2::ggplot(afiti) +
+      ggplot2::geom_point(ggplot2::aes(ind, .hat)) +
+      ggplot2::geom_text(data=maxind, 
+      ggplot2::aes(x=ind, y=.hat, label=ind),
+            vjust=1) +
+      ggplot2::labs(title="Leverage vs Index",
          x = "Index", 
          y = "Leverage (.hat)")
-
-    
+    itemPlots[[10]] = gIH
+  }
+ 
   # list
-  P = list(gRF, gQQ, gSL, gCD, gRH, gCH, gHI, gYP, gTT, gIH)
+  P = itemPlots[[items]]
   
   # layout 
   return(
-    patchwork::wrap_plots(plots=P[items], ...)
+    patchwork::wrap_plots(plots=P, ...)
   )
   
-}
+  }
 
 #' Tukey_test
 #' 

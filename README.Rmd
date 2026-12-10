@@ -49,6 +49,7 @@ Current list of the packages loaded with `mbadtools`.
 | skimr | better than `summary()` for quickly exploring and summarizing data |
 | gt | displaying neat, readable tabular data |
 | patchwork | tools for combining `ggplot` objects |
+  car | tools and metrics for advanced regression
 | lmtest | tools for advanced statistical modeling and data analysis |
 | gh4x | for the `geom_pointpath()` function |
 | bvartools | bayesian VAR |

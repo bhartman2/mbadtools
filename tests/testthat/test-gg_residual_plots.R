@@ -51,3 +51,9 @@ test_that("Tukey_test produces a message", {
   expect_s3_class(S, "data.frame")
   expect_s3_class(G, "gt_tbl")
 })
+
+test_that("gg_residual_plots item=8 produces patchwork class", {
+  expect_s3_class(gg_residual_plots(fit, items=8), "patchwork")
+  expect_s3_class(gg_residual_plots(fit1, new_data=freeny1, items=8), 
+    "patchwork")
+})
