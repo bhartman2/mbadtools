@@ -59,7 +59,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
     stop("Unknown class.")
   }
   
-  itemPlots = c()
+  itemPlots = list()
 
   # item 1
   if (1 %in% items) {
@@ -206,8 +206,8 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
   }
  
   # list
-  P = itemPlots[[items]]
-  
+  P = itemPlots[items]
+ 
   # layout 
   return(
     patchwork::wrap_plots(plots=P, ...)
