@@ -1,9 +1,9 @@
 data(freeny, package="datasets")
 fit = lm(y ~ ., data=freeny)
 # for testing response argument in the model item 8
-freeny1 = freeny %>% rename(Sales=y)
+freeny1 = freeny %>% dplyr::rename(Sales=y)
 fit1 = lm(Sales ~ ., data=freeny1)
-afit1 = augment(fit1)
+afit1 = broom::augment(fit1)
 expect_true("Sales" %in% names(fit1$model))
 
 spec2 = parsnip::linear_reg() |>
