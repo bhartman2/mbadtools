@@ -13,7 +13,7 @@
 #' 8. y vs predicted or fitted (YP) "yvp"
 #' 9. Tukey test of curvature (TT) "Tukey test"
 #' 10. Index vs leverage (.hat values) (IH)
-#' 0. Blank (B) "bl"
+#' 11. Blank (B) "bl"
 #' 
 #' 
 #'
@@ -43,9 +43,10 @@
 gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
   
   fit = .data
-  itemnumbers = 1:10
-  itemcodes = c("RF","QQ","CD","RH","CH",
-                "HI", "B", "YP", "TT", "IH")
+  itemnumbers = 1:11
+  itemcodes = c("RF", "QQ", "SL", "CD",
+                "RH", "CH", "HI", "YP", 
+                "TT", "IH", "B")
 
   if (inherits(fit, "lm")) {
     afit = fit %>% broom::augment()
@@ -98,6 +99,23 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
     itemPlots[[3]] = gSL
   }
 
+  # item 7 "hist"
+  if (7 %in% items) {
+    gHI =  ggplot2::ggplot(afit) +
+    ggplot2::geom_histogram(
+      ggplot2::aes(x=.std.resid,
+                   y=ggplot2::after_stat(density)), 
+      fill="lightgray", color="black", bins=30) +
+    ggplot2::geom_function(fun = dnorm, 
+                  args = list(mean = 0, 
+                              sd = 1),
+                  linetype="dashed") +
+    ggplot2::labs(title="Histogram of Residuals",
+         x="Residuals",
+         y="Density")
+    itemPlots[[7]] = gHI
+  }
+
   # item 4 "cookd"
    if (4 %in% items) {
      gCD = ggplot2::ggplot(afit,
@@ -136,31 +154,25 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
     itemPlots[[6]] = gCH
   }
     
-  # item 7 "hist"
-  if (7 %in% items) {
-    gHI =  ggplot2::ggplot(afit) +
-    ggplot2::geom_histogram(
-      ggplot2::aes(x=.std.resid,
-                   y=ggplot2::after_stat(density)), 
-      fill="lightgray", color="black", bins=30) +
-    ggplot2::geom_function(fun = dnorm, 
-                  args = list(mean = 0, 
-                              sd = 1),
-                  linetype="dashed") +
-    ggplot2::labs(title="Histogram of Residuals",
-         x="Residuals",
-         y="Density")
-    itemPlots[[7]] = gHI
-  }
-  
-  # item 0 "bl"
-  if (0 %in% items) {
-    gB = GGally::ggally_blank()
-    itemPlots[[0]] = gB
+  # item 10 'index vs hat'
+  if (10 %in% items){
+      afiti = dplyr::mutate(afit, ind = 1:nrow(afit))
+      maxind = dplyr::slice(
+        dplyr::arrange(afiti, dplyr::desc(.hat)),
+        1:3)
+    gIH = ggplot2::ggplot(afiti) +
+      ggplot2::geom_point(ggplot2::aes(ind, .hat)) +
+      ggplot2::geom_text(data=maxind, 
+      ggplot2::aes(x=ind, y=.hat, label=ind),
+            vjust=1) +
+      ggplot2::labs(title="Leverage vs Index",
+         x = "Index", 
+         y = "Leverage (.hat)")
+    itemPlots[[10]] = gIH
   }
   
   # item 8 "yvp"
-  if (0 %in% items) {
+  if (8 %in% items) {
     nm = ifelse(colnames(afit)[1] == ".rownames", 
                 colnames(afit)[2], 
                 colnames(afit)[1])
@@ -177,8 +189,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
     itemplots[[8]] = "YP"
   }
   
-  
-  # item 9 "Tukey test"
+    # item 9 "Tukey test"
   if (9 %in% items) {
     gTT = GGally::ggally_blank()
     if(9 %in% items) {
@@ -188,21 +199,10 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
     }
   }
 
-  # item 10 'index vs hat'
-  if (10 %in% items){
-      afiti = dplyr::mutate(afit, ind = 1:nrow(afit))
-      maxind = dplyr::slice(
-        dplyr::arrange(afiti, dplyr::desc(.hat)),
-        1:3)
-    gIH = ggplot2::ggplot(afiti) +
-      ggplot2::geom_point(ggplot2::aes(ind, .hat)) +
-      ggplot2::geom_text(data=maxind, 
-      ggplot2::aes(x=ind, y=.hat, label=ind),
-            vjust=1) +
-      ggplot2::labs(title="Leverage vs Index",
-         x = "Index", 
-         y = "Leverage (.hat)")
-    itemPlots[[10]] = gIH
+  # item 11 "bl"
+  if 11 %in% items) {
+    gB = GGally::ggally_blank()
+    itemPlots[[11]] = gB
   }
  
   # list
