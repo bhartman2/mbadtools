@@ -186,7 +186,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
       ggplot2::labs(title=paste0(nm," vs Fitted"),
                     x=nm,
                     y="Fitted")
-    itemPlots[[8]] = "YP"
+    itemPlots[[8]] = gYP
   }
   
     # item 9 "Tukey test"
