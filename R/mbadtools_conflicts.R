@@ -1,16 +1,17 @@
 #' Internal helper: list objects in an attached package env
-#' ls_env
 #'
-#' @param env 
+#' @param env
 #'
 #' @returns a list
-#' 
-
+#'
 ls_env <- function(env) {
+  
   x <- ls(pos = env)
+  
   if (identical(env, "package:dplyr")) {
     x <- setdiff(x, c("intersect", "setdiff", "setequal", "union"))
   }
+  
   x
 }
 
