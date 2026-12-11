@@ -1,4 +1,4 @@
-# Internal helper: list objects in an attached package env
+#' Internal helper: list objects in an attached package env
 #' ls_env
 #'
 #' @param env 
@@ -14,7 +14,7 @@ ls_env <- function(env) {
   x
 }
 
-# Internal helper: keep only genuine conflicts (same name, different functions)
+#' Internal helper: keep only genuine conflicts (same name, different functions)
 confirm_conflict <- function(packages, name) {
   objs <- purrr::map(packages, ~ get(name, pos = .x))
   objs <- purrr::keep(objs, is.function)
