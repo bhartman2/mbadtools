@@ -2,7 +2,8 @@
 % Please edit documentation in R/mbadtools_conflicts.R
 \name{ls_env}
 \alias{ls_env}
-\title{ls_env}
+\title{Internal helper: list objects in an attached package env
+ls_env}
 \usage{
 ls_env(env)
 }
@@ -13,5 +14,6 @@ ls_env(env)
 a list
 }
 \description{
+Internal helper: list objects in an attached package env
 ls_env
 }
