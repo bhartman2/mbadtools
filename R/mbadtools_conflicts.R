@@ -44,7 +44,7 @@ confirm_conflict <- function(packages, name) {
 mbadtools_conflicts = function (only = NULL) 
 {
   envs <- grep("^package:", search(), value = TRUE)
-  envs <- purrr::set_names(envs)
+  envs <- purrr::set_names(envs, envs)
   if (!is.null(only)) {
     only <- union(only, mbadtools_packages())
     envs <- envs[names(envs) %in% paste0("package:", only)]
