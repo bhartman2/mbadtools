@@ -59,7 +59,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
     stop("Unknown class.")
   }
   
-  itemPlots = c()
+  itemPlots = list()
 
   # item 1
   if (1 %in% items) {
@@ -95,7 +95,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
           x = "Fitted value", 
           y = expression(sqrt(abs("Standard Residual")))
       )
-    itemPlot[[3]] = gSL
+    itemPlots[[3]] = gSL
   }
 
   # item 4 "cookd"
@@ -106,7 +106,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
             ggplot2::labs(title="Cook's Distance",
                 x = "Obs number", 
                 y = "Cook's distance")
-    itemPlot[[4]] = gCD
+    itemPlots[[4]] = gCD
     } 
   
   # item 5 "lev"
@@ -153,14 +153,14 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
     itemPlots[[7]] = gHI
   }
   
-  # item 0 "bl"
-  if (0 %in% items) {
+  # item 11 "bl"
+  if (11 %in% items) {
     gB = GGally::ggally_blank()
-    itemPlots[[0]] = gB
+    itemPlots[[11]] = gB
   }
   
   # item 8 "yvp"
-  if (0 %in% items) {
+  if (8 %in% items) {
     nm = ifelse(colnames(afit)[1] == ".rownames", 
                 colnames(afit)[2], 
                 colnames(afit)[1])
@@ -174,7 +174,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
       ggplot2::labs(title=paste0(nm," vs Fitted"),
                     x=nm,
                     y="Fitted")
-    itemplots[[8]] = "YP"
+    itemPlots[[8]] = "YP"
   }
   
   

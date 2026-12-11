@@ -4,7 +4,7 @@
 #'
 #' @param include_self add mbadtools to the package names.
 #'
-#' @returns
+#' @returns a character vector of package names
 #' @aliases mbadtools_packages
 #' @export
 #'

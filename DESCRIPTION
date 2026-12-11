@@ -42,7 +42,6 @@ Imports:
     tibble,
     tidyr,
     tidyselect,
-    car,
     stats,
     workflowsets
 LazyData: true
