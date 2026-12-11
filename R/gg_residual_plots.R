@@ -155,7 +155,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
   }
     
   # item 10 'index vs hat'
-  if (10 %in% items){
+  if (10 %in% items) {
       afiti = dplyr::mutate(afit, ind = 1:nrow(afit))
       maxind = dplyr::slice(
         dplyr::arrange(afiti, dplyr::desc(.hat)),
@@ -200,7 +200,7 @@ gg_residual_plots = function(.data, items=c(1:3,7), new_data=NULL, ...) {
   }
 
   # item 11 "bl"
-  if 11 %in% items) {
+  if (11 %in% items) {
     gB = GGally::ggally_blank()
     itemPlots[[11]] = gB
   }
