@@ -44,7 +44,6 @@ Imports:
     tidyselect,
     stats,
     workflowsets,
-    formula.tools,
     purrr,
     recipes,
     strucchange 
