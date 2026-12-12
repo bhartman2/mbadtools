@@ -15,14 +15,6 @@
 #' others
 #' 9. y vs predicted or fitted (YP) "yvp"
 #' 10. Tukey test of curvature (TT) "Tukey test"
-#' blank
-#' 4. Observation vs Cook's Distance (CD) "cookd"
-#' 5. Standardized Residuals vs Leverage (RH) "lev"
-#' 6. Cook's Distance vs Leverage/(1-Leverage) (CH) "cookl"
-#' 7. fitted values histogram (HI)
-#' 8. y vs predicted or fitted (YP) "yvp"
-#' 9. Tukey test of curvature (TT) "Tukey test"
-#' 10. Index vs leverage (.hat values) (IH)
 #' 11. Blank (B) "bl"
 #' 
 #' 
