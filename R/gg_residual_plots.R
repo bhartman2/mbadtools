@@ -70,6 +70,9 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
   } else{
     stop("Unknown class.")
   }
+
+  # 1. Pre-allocate a 11-element list of NULLs before the `if` blocks
+  itemPlots <- vector("list", 11)
   
   # item 1 'rf'
   if (1 %in% items) {
@@ -79,6 +82,7 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
       ggplot2::geom_smooth(method="loess", se = FALSE, formula='y~x') +
       ggplot2::labs(title="Residuals vs Fitted",
          x = "Fitted value", y = "Residual")
+    itemPlots[[1]] <- gRF
   }
 
   # item 2 'qq'
@@ -90,7 +94,8 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
         ggplot2::labs(title = "Normal Q-Q",
             x = "Theoretical quantiles", 
             y = "Observed quantiles")
-  } 
+    itemPlots[[2]] <- gQQ
+  }
   
   # item 3 "ls"
   if (3 %in% items) {
@@ -103,6 +108,7 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
           x = "Fitted value", 
           y = expression(sqrt(abs("Standard Residual")))
       )
+    itemPlots[[3]] <- gSL
   }
 
   # item 4 "hist"
@@ -119,6 +125,7 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
     ggplot2::labs(title="Histogram of Residuals",
          x="Residuals",
          y="Density")
+    itemPlots[[4]] <- gHI
   }
     
   # item 5 "lev"
@@ -131,6 +138,7 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
       ggplot2::labs(title="Residuals vs Leverage",
           x = "Leverage", 
           y = "Standardized Residuals")
+    itemPlots[[5]] <- gRH
   }
   
   # item 6 "cookl"
@@ -145,6 +153,7 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
          function(i) gCH <<- gCH + 
            ggplot2::geom_abline(aes(slope=i, intercept=0), linetype="dashed") 
     )
+    itemPlots[[6]] <- gCH
   }
   
   # item 7 "cookd"
@@ -155,7 +164,8 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
             ggplot2::labs(title="Cook's Distance",
                 x = "Obs number", 
                 y = "Cook's distance")
-  } 
+    itemPlots[[7]] <- gCD
+  }
 
   # item 8 'index vs hat'
   if (8 %in% items){
@@ -171,7 +181,8 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
       ggplot2::labs(title="Leverage vs Index",
          x = "Index", 
          y = "Leverage (.hat)")
-}
+    itemPlots[[8]] <- gIH
+  }
 
   # item 9 "yvp"
   if (9 %in% items) {
@@ -188,6 +199,7 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
       ggplot2::labs(title=paste0(nm," vs Fitted"),
                   x=nm,
                   y="Fitted")
+    itemPlots[[9]] <- gYP
   }
 
   # item 10 "Tukey test"
@@ -197,22 +209,22 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
       J = Tukey_test(.data)
       gTT = patchwork::wrap_table(J)
     }
+    itemPlots[[10]] <- gTT
   }
 
 
 # item 11 "bl"
   if (11 %in% items) {
     gB = GGally::ggally_blank()
+    itemPlots[[11]] <- gB
   }
   
-  # list
-  itemPlots = list(gRF, gQQ, gSL, gHI, gRH, gCH, gCD, gIH, gYP, gTT, gB)
 
   # Validate requested indices
   if (!all(items %in% seq_along(itemPlots))) {
     rlang::abort("`items` must be integers between 1 and 11.")
   }
-  # 4. Subset with SINGLE brackets [ ] so P is ALWAYS a list of plots
+  # Subset with SINGLE brackets [ ] so P is ALWAYS a list of plots
   # Works identically whether length(items) == 1 or length(items) > 1
   P <- itemPlots[items]
   
