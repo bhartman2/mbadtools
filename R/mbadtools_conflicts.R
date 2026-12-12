@@ -58,7 +58,6 @@ invert <- function(x) {
 #' @param only Set this to a character vector to restrict to conflicts only with these packages.
 #'
 #' @returns a structure of conflicts
-#' @importFrom formula.tools invert
 #' @aliases mbadtools_conflicts
 #' @export
 #' 
