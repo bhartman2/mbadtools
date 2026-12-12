@@ -60,40 +60,16 @@ invert <- function(x) {
 #' @param startup Logical indicating if called during startup
 #' 
 #' @export
-format.mbadtools_conflicts <- function(x, ..., startup = FALSE) {
+format.mbadtools_conflicts <- function(x, ...) {
   if (length(x) == 0) return("")
 
-  pkgs <- purrr::map(x, ~ gsub("^package:", "", .x))
-  winner <- purrr::map_chr(pkgs, 1)
-  funs <- format(paste0(
-    cli::col_green(names(x)),
-    "()"
-  ))
+  pkgs <- lapply(x, function(p) gsub("^package:", "", p))
+  bullets <- mapply(function(p, fn) {
+    masked <- paste0(p[-1], "::", fn, "()", collapse = ", ")
+    paste0("x ", p[[1]], "::", fn, "() masks ", masked)
+  }, pkgs, names(pkgs), USE.NAMES = FALSE)
 
-  bullets <- paste0(
-    cli::symbol$cross, " ",
-    funs, " masks ",
-    purrr::map_chr(pkgs, function(p) {
-      paste0(cli::col_blue(p[-1]), "::", names(x)[match(list(p), pkgs)], "()", collapse = ", ")
-    })
-  )
-
-  # Simpler per-conflict formatting using purrr::imap_chr:
-  bullets <- purrr::imap_chr(pkgs, function(p, fn) {
-    masked <- paste0(cli::col_blue(p[-1]), "::", fn, "()", collapse = ", ")
-    paste0(
-      cli::col_red(cli::symbol$cross), " ",
-      cli::col_blue(p[[1]]), "::", cli::col_green(paste0(fn, "()")),
-      " masks ", masked
-    )
-  })
-
-  header <- cli::rule(
-    left = cli::style_bold("Conflicts"),
-    right = "mbadtools_conflicts()"
-  )
-
-  paste0(header, "\n", paste(bullets, collapse = "\n"))
+  paste(c("-- Conflicts --", bullets), collapse = "\n")
 }
 
 #' print.mbadtools_conflicts
@@ -105,11 +81,11 @@ format.mbadtools_conflicts <- function(x, ..., startup = FALSE) {
 #' @param startup Logical indicating if called during startup
 #' 
 #' @export
-print.mbadtools_conflicts <- function(x, ..., startup = FALSE) {
+print.mbadtools_conflicts <- function(x, ...) {
   if (length(x) == 0) {
-    cli::cli_alert_success("No conflicts found.")
+    message("No conflicts found.")
   } else {
-    cat(format(x, ..., startup = startup), "\n", sep = "")
+    cat(format(x), "\n", sep = "")
   }
   invisible(x)
 }
