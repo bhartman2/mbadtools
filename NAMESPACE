@@ -91,7 +91,3 @@ importFrom(tidyselect,starts_with)
 importFrom(tidyverse,tidyverse_packages)
 importFrom(vars,VAR)
 importFrom(workflowsets,workflow_set)
-<<<<<<< HEAD
-=======
-importFrom(formula.tools, invert)
->>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
