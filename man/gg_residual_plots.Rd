@@ -4,7 +4,7 @@
 \alias{gg_residual_plots}
 \title{gg_residual_plots}
 \usage{
-gg_residual_plots(.data, items = c(1:3, 7), new_data = NULL, ...)
+gg_residual_plots(.data, items = c(1:4), new_data = NULL, ...)
 }
 \arguments{
 \item{.data}{an lm() regression object}
@@ -21,7 +21,7 @@ a patchwork array of ggplot objects
 }
 \description{
 ggplot versions of common residual plots meant to mimic the \code{plot.lm} and \code{ggfortify::autoplot.lm}
-residual plots. The 10 plots are:
+residual plots. The 11 plots are:
 }
 \details{
 \enumerate{

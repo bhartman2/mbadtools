@@ -13,10 +13,5 @@ mbadtools_conflicts(only = NULL)
 a structure of conflicts
 }
 \description{
-mbadtools_conflicts
-}
-\examples{
-
-mbadtools_conflicts()
-
+reports conflicts generated in mbadtools
 }

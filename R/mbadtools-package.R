@@ -15,7 +15,9 @@
 #' @importFrom workflowsets workflow_set
 #' @importFrom bvartools bvar
 #' @importFrom vars VAR
-#'
+#' @importFrom conflicted conflict_prefer conflicts_prefer
+#' @importFrom formula.tools invert
+#' @importFrom lmtest grangertest
 #' @keywords internal
 "_PACKAGE"
 # Declare global variables to prevent R CMD check NOTEs

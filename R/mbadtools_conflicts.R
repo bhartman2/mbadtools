@@ -1,11 +1,11 @@
-#' Internal helper: list objects in an attached package env
 #' ls_env
 #'
-#' @param env environment name
+#' #' Internal helper: list objects in an attached package env
+#' 
+#' @param env character name of environment
 #'
 #' @returns a list
 #' 
-
 ls_env <- function(env) {
   x <- ls(pos = env)
   if (identical(env, "package:dplyr")) {
@@ -14,7 +14,14 @@ ls_env <- function(env) {
   x
 }
 
+#' confirm_conflict
+#' 
 #' Internal helper: keep only genuine conflicts (same name, different functions)
+#'
+#' @param env character name of environment
+#'
+#' @returns a list
+#' 
 confirm_conflict <- function(packages, name) {
   objs <- purrr::map(packages, ~ get(name, pos = .x))
   objs <- purrr::keep(objs, is.function)
@@ -24,21 +31,19 @@ confirm_conflict <- function(packages, name) {
   packages <- packages[!duplicated(packages)]
   if (length(objs) == 1) return(NULL)
   
-  packages
+  return(packages)
 }
 
 #' mbadtools_conflicts
+#' 
+#' reports conflicts generated in mbadtools
 #'
 #' @param only Set this to a character vector to restrict to conflicts only with these packages.
 #'
 #' @returns a structure of conflicts
-#' 
+#' @importFrom formula.tools invert
 #' @aliases mbadtools_conflicts
 #' @export
-#'
-#' @examples
-#' 
-#' mbadtools_conflicts()
 #' 
 mbadtools_conflicts = function (only = NULL) 
 {
@@ -52,7 +57,7 @@ mbadtools_conflicts = function (only = NULL)
   conflicts <- purrr::keep(objs, ~length(.x) > 1)
   tidy_names <- paste0("package:", mbadtools_packages())
   conflicts <- purrr::keep(conflicts, ~any(.x %in% tidy_names))
-  conflict_funs <- purrr::imap(conflicts, tidyverse::confirm_conflict)
+  conflict_funs <- purrr::imap(conflicts, confirm_conflict)
   conflict_funs <- purrr::compact(conflict_funs)
   structure(conflict_funs, class = "mbadtools_conflicts")
 }

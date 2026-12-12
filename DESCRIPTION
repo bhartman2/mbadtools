@@ -43,7 +43,11 @@ Imports:
     tidyr,
     tidyselect,
     stats,
-    workflowsets
+    workflowsets,
+    formula.tools,
+    purrr,
+    recipes,
+    strucchange 
 LazyData: true
 Suggests: 
     knitr,
