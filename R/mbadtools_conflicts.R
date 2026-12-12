@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #' ls_env
 #'
 #' #' Internal helper: list objects in an attached package env
@@ -6,14 +7,26 @@
 #'
 #' @returns a list
 #' 
+=======
+#' Internal helper: list objects in an attached package env
+#'
+#' @param env
+#'
+#' @returns a list
+#'
+>>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
 ls_env <- function(env) {
+  
   x <- ls(pos = env)
+  
   if (identical(env, "package:dplyr")) {
     x <- setdiff(x, c("intersect", "setdiff", "setequal", "union"))
   }
+  
   x
 }
 
+<<<<<<< HEAD
 #' confirm_conflict
 #' 
 #' Internal helper: keep only genuine conflicts (same name, different functions)
@@ -22,6 +35,9 @@ ls_env <- function(env) {
 #'
 #' @returns a list
 #' 
+=======
+#' Internal helper: keep only genuine conflicts (same name, different functions)
+>>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
 confirm_conflict <- function(packages, name) {
   objs <- purrr::map(packages, ~ get(name, pos = .x))
   objs <- purrr::keep(objs, is.function)
@@ -48,7 +64,7 @@ confirm_conflict <- function(packages, name) {
 mbadtools_conflicts = function (only = NULL) 
 {
   envs <- grep("^package:", search(), value = TRUE)
-  envs <- purrr::set_names(envs)
+  envs <- purrr::set_names(envs, envs)
   if (!is.null(only)) {
     only <- union(only, mbadtools_packages())
     envs <- envs[names(envs) %in% paste0("package:", only)]
