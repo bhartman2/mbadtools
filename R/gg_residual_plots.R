@@ -6,7 +6,6 @@
 #' 1. residual vs fitted (RF) "rf"
 #' 2. Actual vs Theoretical Quantile plot (QQ) "qq"
 #' 3. Location vs scale (sqrt(abs(standardized residuals)) plot (LS) "ls"
-<<<<<<< HEAD
 #' 4. Fitted values histogram (HI)
 #' outliers
 #' 5. Observation vs Cook's Distance (CD) "cookd"
@@ -17,7 +16,6 @@
 #' 9. y vs predicted or fitted (YP) "yvp"
 #' 10. Tukey test of curvature (TT) "Tukey test"
 #' blank
-=======
 #' 4. Observation vs Cook's Distance (CD) "cookd"
 #' 5. Standardized Residuals vs Leverage (RH) "lev"
 #' 6. Cook's Distance vs Leverage/(1-Leverage) (CH) "cookl"
@@ -25,7 +23,6 @@
 #' 8. y vs predicted or fitted (YP) "yvp"
 #' 9. Tukey test of curvature (TT) "Tukey test"
 #' 10. Index vs leverage (.hat values) (IH)
->>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
 #' 11. Blank (B) "bl"
 #' 
 #' 
@@ -58,14 +55,9 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
   
   fit = .data
   itemnumbers = 1:11
-<<<<<<< HEAD
   itemcodes = c("RF", "QQ", "SL", "HI",
-                "RH", "CH", "CD", "YP",
-=======
-  itemcodes = c("RF", "QQ", "SL", "CD",
-                "RH", "CH", "HI", "YP", 
->>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
-                "TT", "IH", "B")
+                "RH", "CH", "CD", "IH",
+                "YP", "TT",  "B")
 
   if (inherits(fit, "lm")) {
     afit = fit %>% broom::augment()
@@ -79,13 +71,7 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
     stop("Unknown class.")
   }
   
-<<<<<<< HEAD
-    # item 1 'rf'
-=======
-  itemPlots = list()
-
-  # item 1
->>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
+  # item 1 'rf'
   if (1 %in% items) {
     gRF = ggplot2::ggplot(afit, ggplot2::aes(x = .fitted, y = .resid)) +
       ggplot2::geom_point() +
@@ -117,7 +103,6 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
           x = "Fitted value", 
           y = expression(sqrt(abs("Standard Residual")))
       )
-<<<<<<< HEAD
   }
 
   # item 4 "hist"
@@ -136,39 +121,6 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
          y="Density")
   }
     
-=======
-    itemPlots[[3]] = gSL
-  }
-
-  # item 7 "hist"
-  if (7 %in% items) {
-    gHI =  ggplot2::ggplot(afit) +
-    ggplot2::geom_histogram(
-      ggplot2::aes(x=.std.resid,
-                   y=ggplot2::after_stat(density)), 
-      fill="lightgray", color="black", bins=30) +
-    ggplot2::geom_function(fun = dnorm, 
-                  args = list(mean = 0, 
-                              sd = 1),
-                  linetype="dashed") +
-    ggplot2::labs(title="Histogram of Residuals",
-         x="Residuals",
-         y="Density")
-    itemPlots[[7]] = gHI
-  }
-
-  # item 4 "cookd"
-   if (4 %in% items) {
-     gCD = ggplot2::ggplot(afit,
-                        ggplot2::aes(x = seq_along(.cooksd), y = .cooksd)) +
-            ggplot2::geom_col() +
-            ggplot2::labs(title="Cook's Distance",
-                x = "Obs number", 
-                y = "Cook's distance")
-    itemPlots[[4]] = gCD
-    } 
-  
->>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
   # item 5 "lev"
   if (5 %in% items) {
     gRH = ggplot2::ggplot(afit, 
@@ -179,12 +131,7 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
       ggplot2::labs(title="Residuals vs Leverage",
           x = "Leverage", 
           y = "Standardized Residuals")
-<<<<<<< HEAD
   }
-=======
-    itemPlots[[5]] =gRH
-    }
->>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
   
   # item 6 "cookl"
   if( 6 %in% items) {
@@ -196,7 +143,6 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
   
     lapply(0:7, 
          function(i) gCH <<- gCH + 
-<<<<<<< HEAD
            ggplot2::geom_abline(aes(slope=i, intercept=0), linetype="dashed") 
     )
   }
@@ -213,14 +159,6 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
 
   # item 8 'index vs hat'
   if (8 %in% items){
-=======
-           ggplot2::geom_abline(aes(slope=i, intercept=0), linetype="dashed") )
-    itemPlots[[6]] = gCH
-  }
-    
-  # item 10 'index vs hat'
-  if (10 %in% items) {
->>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
       afiti = dplyr::mutate(afit, ind = 1:nrow(afit))
       maxind = dplyr::slice(
         dplyr::arrange(afiti, dplyr::desc(.hat)),
@@ -267,7 +205,6 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
     gB = GGally::ggally_blank()
   }
   
-<<<<<<< HEAD
   # list
   itemPlots = list(gRF, gQQ, gSL, gHI, gRH, gCH, gCD, gIH, gYP, gTT, gB)
 
@@ -285,51 +222,11 @@ gg_residual_plots = function(.data, items=c(1:4), new_data=NULL, ...) {
     rlang::abort("No valid residual plots were generated for the selected `items`.")
   }
 
-=======
-  # item 8 "yvp"
-  if (8 %in% items) {
-    nm = ifelse(colnames(afit)[1] == ".rownames", 
-                colnames(afit)[2], 
-                colnames(afit)[1])
-    response = dplyr::pull(afit,nm)
-    fitted = dplyr::pull(afit, .fitted)
-    gYP =  ggplot2::ggplot(afit) +
-      ggplot2::geom_point(
-        ggplot2::aes(x=response, y=.fitted) ) +
-      ggplot2::geom_abline(ggplot2::aes(slope=1, intercept=0),
-                          color="red") +
-      ggplot2::labs(title=paste0(nm," vs Fitted"),
-                    x=nm,
-                    y="Fitted")
-    itemPlots[[8]] = gYP
-  }
-  
-    # item 9 "Tukey test"
-  if (9 %in% items) {
-    gTT = GGally::ggally_blank()
-    if(9 %in% items) {
-      J = Tukey_test(.data)
-      gTT = patchwork::wrap_table(J)
-    itemPlots[[9]] = gTT
-    }
-  }
-
-  # item 11 "bl"
-  if (11 %in% items) {
-    gB = GGally::ggally_blank()
-    itemPlots[[11]] = gB
-  }
- 
-  # list
-  P = itemPlots[items]
- 
->>>>>>> 4fb649ce8a2dab257cf32cb90bd0c4ecc3f34b53
   # layout 
   return(
     patchwork::wrap_plots(plots=P, ...)
   )
-  
-  }
+}
 
 #' Tukey_test
 #' 
