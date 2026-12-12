@@ -37,6 +37,20 @@ confirm_conflict <- function(packages, name) {
   return(packages)
 }
 
+#' invert
+#' 
+#'  Internal helper: invert a named list of character vectors
+#'
+#' @param x A named list of character vectors
+#' 
+#' @returns A named list mapping values back to the names of `x`
+#' 
+invert <- function(x) {
+  if (length(x) == 0) return(list())
+  stacked <- utils::stack(x)
+  tapply(as.character(stacked$ind), stacked$values, list)
+}
+
 #' mbadtools_conflicts
 #' 
 #' reports conflicts generated in mbadtools
@@ -56,7 +70,7 @@ mbadtools_conflicts = function (only = NULL)
     only <- union(only, mbadtools_packages())
     envs <- envs[names(envs) %in% paste0("package:", only)]
   }
-  objs <- formula.tools::invert(lapply(envs, ls_env))
+  objs <- invert(lapply(envs, ls_env))
   conflicts <- purrr::keep(objs, ~length(.x) > 1)
   tidy_names <- paste0("package:", mbadtools_packages())
   conflicts <- purrr::keep(conflicts, ~any(.x %in% tidy_names))
