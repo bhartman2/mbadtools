@@ -115,6 +115,13 @@ mbadtools_conflicts = function (only = NULL)
   conflicts <- purrr::keep(conflicts, ~any(.x %in% tidy_names))
   conflict_funs <- purrr::imap(conflicts, confirm_conflict)
   conflict_funs <- purrr::compact(conflict_funs)
+
+# Inside mbadtools_conflicts(), after building conflict_funs:
+if (".conflicts" %in% search()) {
+  resolved <- ls(".conflicts")
+  conflict_funs <- conflict_funs[!names(conflict_funs) %in% resolved]
+}
+
   structure(conflict_funs, class = "mbadtools_conflicts")
 }
 
