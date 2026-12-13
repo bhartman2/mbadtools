@@ -21,9 +21,9 @@ ggvar_irf = function (varirf) {
   
   # construct data frame
   imp = varirf$impulse
-  irf = varirf$irf[[imp]]
-  hi = varirf$Upper[[imp]]
-  lo = varirf$Lower[[imp]]
+  irf = as.numeric(varirf$irf[[imp]])
+  hi = as.numeric(varirf$Upper[[imp]])
+  lo = as.numeric(varirf$Lower[[imp]])
   tau = 1:length(irf)
   
   irf_df = data.frame(tau, irf)
@@ -31,13 +31,7 @@ ggvar_irf = function (varirf) {
   if(!is.null(varirf$boot)) {
     irf_df = irf_df %>% dplyr::mutate(hi=hi, lo=lo) 
     }
-  
-  # 
-  # irf_df = dplyr::case_when (
-  #   varirf$boot == irf_df ~  irf_df %>% 
-  #                              dplyr::mutate(hi=hi, lo=lo),
-  #   .default = irf_df)
-  
+    
   nm = names(irf_df)
 
   # graph labels
