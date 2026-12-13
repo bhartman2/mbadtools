@@ -7,7 +7,9 @@
 confirm_conflict(packages, name)
 }
 \arguments{
-\item{env}{character name of environment}
+\item{packages}{character vector of package names}
+
+\item{name}{character name of the function to check}
 }
 \value{
 a list

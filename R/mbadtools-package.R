@@ -22,4 +22,5 @@
 # Declare global variables to prevent R CMD check NOTEs
 utils::globalVariables(c(".cooksd", ".fitted", ".hat", ".lower", ".pred", 
                          ".resid", ".std.resid", ".upper", "Cumulative", 
-                         "Percentage", "Period", "impulse", "p.value", "vard"))
+                         "Percentage", "Period", "impulse", "p.value", "vard",
+                         "ind"))

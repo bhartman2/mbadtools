@@ -21,7 +21,8 @@ ls_env <- function(env) {
 #' 
 #' Internal helper: keep only genuine conflicts (same name, different functions)
 #'
-#' @param env character name of environment
+#' @param packages character vector of package names
+#' @param name character name of the function to check
 #'
 #' @returns a list
 #' 
@@ -57,7 +58,6 @@ invert <- function(x) {
 #' 
 #' @param x An mbadtools_conflicts object
 #' @param ... Additional arguments (currently unused)
-#' @param startup Logical indicating if called during startup
 #' 
 #' @export
 format.mbadtools_conflicts <- function(x, ...) {
@@ -78,7 +78,6 @@ format.mbadtools_conflicts <- function(x, ...) {
 #' 
 #' @param x An mbadtools_conflicts object
 #' @param ... Additional arguments (currently unused)
-#' @param startup Logical indicating if called during startup
 #' 
 #' @export
 print.mbadtools_conflicts <- function(x, ...) {

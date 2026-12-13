@@ -10,8 +10,6 @@
 \item{x}{An mbadtools_conflicts object}
 
 \item{...}{Additional arguments (currently unused)}
-
-\item{startup}{Logical indicating if called during startup}
 }
 \description{
 S3 method for formatting mbadtools_conflicts objects
