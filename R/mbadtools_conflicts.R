@@ -64,11 +64,12 @@ format.mbadtools_conflicts <- function(x, ...) {
   if (length(x) == 0) return("")
 
   pkgs <- lapply(x, function(p) gsub("^package:", "", p))
-  bullets <- mapply(function(p, fn) {
-    masked <- paste0(p[-1], "::", fn, "()", collapse = ", ")
-    paste0("x ", p[[1]], "::", fn, "() masks ", masked)
-  }, pkgs, names(pkgs), USE.NAMES = FALSE)
+  winner <- format(paste0(vapply(pkgs, `[[`, character(1), 1), "::", names(pkgs), "()"))
+  masked <- vapply(seq_along(pkgs), function(i) {
+    paste0(pkgs[[i]][-1], "::", names(pkgs)[i], "()", collapse = ", ")
+  }, character(1))
 
+  bullets <- paste0("x ", winner, " masks ", masked)
   paste(c("-- Conflicts --", bullets), collapse = "\n")
 }
 
