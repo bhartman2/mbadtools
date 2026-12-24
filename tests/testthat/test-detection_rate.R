@@ -14,11 +14,7 @@ model <- glm(y ~ x, data = df, family = binomial)
 # Quick test points
 df$prob <- predict(model, type = "response")
 df$pred <- factor(ifelse(df$prob >= 0.5, 1, 0))
-zz = yardstick::conf_mat(df, truth = y, 
-    estimate = pred)
-zz
-Z = detectionrate(zz)
-Z3 = detectionrate(zz, cells = 3)
-expect_equal(Z, .35)
-expect_equal(Z3, .10)
+zz = yardstick::conf_mat(df, truth = y, estimate = pred)
+expect_equal(detectionrate(zz), .35)
+expect_equal(detectionrate(zz, cells = 3), .10)
 })
