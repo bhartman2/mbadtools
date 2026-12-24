@@ -8,7 +8,6 @@
 #' @returns numeric vector of probabilities. default is actual defection rate, probability of cell 1
 #' @export
 #'
-#' @examples
 detectionrate = function (conf_mat, cells=1) {
   require(yardstick)
   # require(broom)
