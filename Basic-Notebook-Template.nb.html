@@ -2978,7 +2978,7 @@ border-radius: 0px;
 <h4 class="author">Bruce Hartman</h4>
 <address class="author_afil">
 University of St. Francis<br><h4 class="date">2026-09-28 Revised
-2026-10-20T08:23:29</h4>
+2026-12-28 10:05:17.25879</h4>
 <div class="abstract">
 <p class="abstract">Abstract</p>
 <p>This is a good notebook template to start with.</p>
@@ -3001,12 +3001,10 @@ after the ‘#’).</p>
 have not already done so.</p>
 <!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVJeUJoYkd4dmR5QndZV05yWVdkbElHbHVjM1JoYkd4aGRHbHZiaUJtY205dElHRnNiQ0J6YjNWeVkyVnpYRzVwWmlnaEtGd2ljR0ZyWENJZ0pXbHVKU0JwYm5OMFlXeHNaV1F1Y0dGamEyRm5aWE1vS1NrcElHbHVjM1JoYkd3dWNHRmphMkZuWlhNb1hDSndZV3RjSWlsY2JtQmdZQ0o5IC0tPlxuXG5gYGByXG4jIGFsbG93IHBhY2thZ2UgaW5zdGFsbGF0aW9uIGZyb20gYWxsIHNvdXJjZXNcbmlmKCEoXCJwYWtcIiAlaW4lIGluc3RhbGxlZC5wYWNrYWdlcygpKSkgaW5zdGFsbC5wYWNrYWdlcyhcInBha1wiKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBhbGxvdyBwYWNrYWdlIGluc3RhbGxhdGlvbiBmcm9tIGFsbCBzb3VyY2VzXG5pZighKFwicGFrXCIgJWluJSBpbnN0YWxsZWQucGFja2FnZXMoKSkpIGluc3RhbGwucGFja2FnZXMoXCJwYWtcIilcbmBgYCJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjpbIiMgYWxsb3cgcGFja2FnZSBpbnN0YWxsYXRpb24gZnJvbSBhbGwgc291cmNlcyIsImlmKCEoXCJwYWtcIiAlaW4lIGluc3RhbGxlZC5wYWNrYWdlcygpKSkgaW5zdGFsbC5wYWNrYWdlcyhcInBha1wiKSJdfQ== -->
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># allow package installation from all sources</span></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span>(<span class="st">&quot;pak&quot;</span> <span class="sc">%in%</span> <span class="fu">installed.packages</span>())) <span class="fu">install.packages</span>(<span class="st">&quot;pak&quot;</span>)</span></code></pre></div>
 <!-- rnb-source-end -->
-<!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
 <p><strong>We only need to do this once, after we do the above.
@@ -3015,26 +3013,23 @@ the <code>pak</code> function. This package is used in USF’s MBAD
 courses and is not on CRAN.</p>
 <!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVJeUJwYm5OMFlXeHNJRzFpWVdSMGIyOXNjeUJtY205dElHZHBkR2gxWWx4dWNHRnJPanB3WVdzb1hDSmlhR0Z5ZEcxaGJqSXZiV0poWkhSdmIyeHpYQ0lwSUNNZ2FXWWdhWFFuY3lCaGJISmxZV1I1SUhWd0lIUnZJR1JoZEdVZ2JtOTBhR2x1WnlCM2FXeHNJR2hoY0hCbGJseHVZR0JnSW4wPSAtLT5cblxuYGBgclxuIyBpbnN0YWxsIG1iYWR0b29scyBmcm9tIGdpdGh1YlxucGFrOjpwYWsoXCJiaGFydG1hbjIvbWJhZHRvb2xzXCIpICMgaWYgaXQncyBhbHJlYWR5IHVwIHRvIGRhdGUgbm90aGluZyB3aWxsIGhhcHBlblxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBpbnN0YWxsIG1iYWR0b29scyBmcm9tIGdpdGh1YlxucGFrOjpwYWsoXCJiaGFydG1hbjIvbWJhZHRvb2xzXCIpICMgaWYgaXQncyBhbHJlYWR5IHVwIHRvIGRhdGUgbm90aGluZyB3aWxsIGhhcHBlblxuYGBgIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjpbIiMgaW5zdGFsbCBtYmFkdG9vbHMgZnJvbSBnaXRodWIiLCJwYWs6OnBhayhcImJoYXJ0bWFuMi9tYmFkdG9vbHNcIikgIyBpZiBpdCdzIGFscmVhZHkgdXAgdG8gZGF0ZSBub3RoaW5nIHdpbGwgaGFwcGVuIl19 -->
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># install mbadtools from github</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">&quot;bhartman2/mbadtools&quot;</span>) <span class="co"># if it&#39;s already up to date nothing will happen</span></span></code></pre></div>
 <!-- rnb-source-end -->
-<!-- rnb-output-end -->
+<!-- rnb-message-begin eyJkYXRhIjoiXHLihLkgTG9hZGluZyBtZXRhZGF0YSBkYXRhYmFzZVxyXHLinJQgTG9hZGluZyBtZXRhZGF0YSBkYXRhYmFzZSAuLi4gZG9uZVxyXG4gXG7ihpIgUGFja2FnZSBsaWJyYXJ5IGF0ICdDOlxcVXNlcnNcXGJydWNlXFxBcHBEYXRhXFxMb2NhbFxcUlxcd2luLWxpYnJhcnlcXDQuNicuXG7ihLkgTm8gZG93bmxvYWRzIGFyZSBuZWVkZWRcbuKclCAxIHBrZyArIDIxNCBkZXBzOiBrZXB0IDEyOCBbMjFzXVxuIn0= -->
+<pre><code>ℹ Loading metadata database✔ Loading metadata database ... done
+ 
+→ Package library at &#39;C:\Users\bruce\AppData\Local\R\win-library\4.6&#39;.
+ℹ No downloads are needed
+✔ 1 pkg + 214 deps: kept 128 [21s]</code></pre>
+<!-- rnb-message-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
 <p><strong>Use this chunk in every new notebook!!</strong> Make the
 <code>mbadtools</code> package available to the notebook. It loads
-several other packges wwe will use frequently.</p>
-<!-- rnb-text-end -->
-<!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViR2xpY21GeWVTaHRZbUZrZEc5dmJITXNJSEYxYVdWMGJIazlWRkpWUlNsY2JtQmdZQ0o5IC0tPlxuXG5gYGByXG5saWJyYXJ5KG1iYWR0b29scywgcXVpZXRseT1UUlVFKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGlicmFyeShtYmFkdG9vbHMsIHF1aWV0bHk9VFJVRSlcbmBgYCJ9 -->
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">library</span>(mbadtools, <span class="at">quietly=</span><span class="cn">TRUE</span>)</span></code></pre></div>
-<!-- rnb-source-end -->
-<!-- rnb-output-end -->
-<!-- rnb-chunk-end -->
-<!-- rnb-text-begin -->
+several other packges wwe will use frequently.
+<code>{r include=FALSE } library(mbadtools, quietly=TRUE)</code></p>
 </div>
 <div id="data" class="section level1 unnumbered">
 <h1 class="unnumbered">Data</h1>
@@ -3081,17 +3076,16 @@ document: <a href="#eq1">Equation 1</a></p>
 </div>
 <div id="references" class="section level1 unnumbered">
 <h1 class="unnumbered">References</h1>
-<div id="r1">
-<ol style="list-style-type: decimal">
-<li>Hartman, B. (2026) Basic Notebook Template. (<a href="https://github.com/bhartman2/mbadtools/blob/main/notebook/Basic%20Notebook%20Template.Rmd" class="uri">https://github.com/bhartman2/mbadtools/blob/main/notebook/Basic%20Notebook%20Template.Rmd</a>)</li>
-</ol>
+<div class="{reference-block}">
+<p><span id="r1"></span> 1. Hartman, B. (2026) Basic Notebook Template.
+(<a href="https://github.com/bhartman2/mbadtools/blob/main/notebook/Basic%20Notebook%20Template.Rmd" class="uri">https://github.com/bhartman2/mbadtools/blob/main/notebook/Basic%20Notebook%20Template.Rmd</a>)</p>
+</div>
 <!-- rnb-text-end -->
 </div>
 </div>
 </div>
-</div>
 
-<div id="rmd-source-code">LS0tDQp0aXRsZTogQmFzaWMgTm90ZWJvb2sgVGVtcGxhdGUNCmF1dGhvcjoNCiAgbmFtZTogQnJ1Y2UgSGFydG1hbg0KICBhZmZpbGlhdGlvbjogVW5pdmVyc2l0eSBvZiBTdC4gRnJhbmNpcw0KZGF0ZTogMjAyNi0wOS0yOCBSZXZpc2VkIGByIGx1YnJpZGF0ZTo6bm93KCkgJT4lIGZvcm1hdF9JU084NjAxKClgDQpvdXRwdXQ6IA0KICBodG1sX25vdGVib29rOg0KICAgIHRvYzogVFJVRQ0KICAgIHRvY19mbG9hdDogVFJVRQ0KICAgIHRoZW1lOiB1bml0ZWQNCiAgICBoaWdobGlnaHQ6IHRhbmdvDQphYnN0cmFjdDogfA0KICBUaGlzIGlzIGEgZ29vZCBub3RlYm9vayB0ZW1wbGF0ZSB0byBzdGFydCB3aXRoLiANCi0tLQ0KDQojIEludHJvZHVjdGlvbiB7LX0NCkhlcmUgd3JpdGUgd2hhdCB5b3UgYXJlIGdvaW5nIHRvIGRvLiBBZGQgYSByZWZlcmVuY2U6IFsoSGFydG1hbiwgMjAwNCldKCNyMSkuIA0KDQpVc2UgJyMgJyBhdCBiZWdpbm5pbmcgb2YgYSBsaW5lIHRvIG1ha2UgYSBuZXcgaGVhZGVyIChub3RlIHRoZSBzcGFjZSBhZnRlciB0aGUgJyMnKS4NCg0KIyBQYWNrYWdlcyB7LX0NCioqWW91IG9ubHkgbmVlZCB0byBkbyB0aGlzIG9uY2UgaW4gdGhlIHRlcm0uKiogDQpUaGUgYHBha2AgcGFja2FnZSBmb3IgbWFuYWdpbmcgcGFja2FnZXMgd2lsbCBiZSBpbnN0YWxsZWQsIGlmIHlvdSBoYXZlIG5vdCBhbHJlYWR5IGRvbmUgc28uIA0KDQpgYGB7cn0NCiMgYWxsb3cgcGFja2FnZSBpbnN0YWxsYXRpb24gZnJvbSBhbGwgc291cmNlcw0KaWYoISgicGFrIiAlaW4lIGluc3RhbGxlZC5wYWNrYWdlcygpKSkgaW5zdGFsbC5wYWNrYWdlcygicGFrIikNCmBgYA0KDQoqKldlIG9ubHkgbmVlZCB0byBkbyB0aGlzIG9uY2UsIGFmdGVyIHdlIGRvIHRoZSBhYm92ZS4gKiogDQpXZSBpbnN0YWxsIHBhY2thZ2UgYG1iYWR0b29sc2AgZnJvbSBHaXRIdWIsIHVzaW5nIHRoZSBgcGFrYCBmdW5jdGlvbi4gVGhpcyBwYWNrYWdlIGlzIHVzZWQgaW4gVVNGJ3MgTUJBRCBjb3Vyc2VzIGFuZCBpcyBub3Qgb24gQ1JBTi4gDQpgYGB7cn0NCiMgaW5zdGFsbCBtYmFkdG9vbHMgZnJvbSBnaXRodWINCnBhazo6cGFrKCJiaGFydG1hbjIvbWJhZHRvb2xzIikgIyBpZiBpdCdzIGFscmVhZHkgdXAgdG8gZGF0ZSBub3RoaW5nIHdpbGwgaGFwcGVuDQpgYGANCg0KKipVc2UgdGhpcyBjaHVuayBpbiBldmVyeSBuZXcgbm90ZWJvb2shISoqIA0KTWFrZSB0aGUgYG1iYWR0b29sc2AgcGFja2FnZSBhdmFpbGFibGUgdG8gdGhlIG5vdGVib29rLiBJdCBsb2FkcyBzZXZlcmFsIG90aGVyIHBhY2tnZXMgd3dlIHdpbGwgdXNlIGZyZXF1ZW50bHkuDQpgYGB7cn0NCmxpYnJhcnkobWJhZHRvb2xzLCBxdWlldGx5PVRSVUUpDQpgYGANCg0KIyBEYXRhIHstfQ0KSGVyZSB3ZSBnZXQgdGhlIGRhdGEgdXNpbmcgKkltcG9ydCBEYXRhc2V0KiBidXR0b24gb3IgZnJvbSBhIHBhY2thZ2UgbGlrZSBJU0xSMi4NCg0KIyBEYXRhIERlc2NyaXB0aW9uIHstfQ0KRGVzY3JpYmUgdGhlIGRhdGEgdXNpbmcgc2ltcGxlIGRpc3BsYXksIG9yIGBza2ltKClgLiBZb3UgbWlnaHQgd2FudCBgZ2xpbXBzZSgpYCB0byBzZWUganVzdCB0aGUgY29sdW1ucyBhbmQgYSBzaG9ydCBzYW1wbGUuDQoNCiMgUmVzZWFyY2ggUHJvYmxlbSB7LX0NClN0YXRlIHRoZSBwcm9ibGVtIHlvdSB3aWxsIHNvbHZlLiBUaGlzIGNvdWxkIGFmZmVjdCBob3cgeW91IG5lZWQgdG8gd3JhbmdsZSB0aGUgZGF0YS4NCg0KIyBEYXRhIFdyYW5nbGluZyB7LX0NCk1ha2UgY2hhbmdlcyB0byB0aGUgZGF0YSB0byBwcmVwYXJlIGl0IGZvciBhbmFseXNpcy4NCg0KIyBEYXRhIFZpc3VhbGl6YXRpb24NCkdyYXBoaWMgZGlzcGxheXMgb2YgZGF0YSBzdWNoIGFzIHBhaXJzIHBsb3QuDQoNCiMgQW5hbHlzaXMgey19DQpFeHBsYWluIHdoYXQgYW5hbHlzaXMgeW91IGFyZSBkb2luZy4gQWRkIGEgZm9ybXVsYSBpbiBtYXRoIG5vdGF0aW9uIGxpa2UgdGhpczoNCg0KOjo6IHsjZXExfQ0KJCRFID0gbWNeMlxoc3BhY2V7MTAwcHR9ICgxKSQkDQoNCiMjIEFuYWx5c2lzIFNlY3Rpb24gey19DQpBbiBleHRlbnNpb24gb2YgdGhlIGFuYWx5c2lzLiBOb3RpY2UgJyMjICcsIHR3byAjIyBhbmQgc3BhY2UgZm9yIGhlYWRlciBsZXZlbCAyLg0KDQo+IEJsb2NrcXVvdGUgdGV4dCBjb3BpZWQgZnJvbSB0aGUgdGV4dCBvciBhbiBhcnRpY2xlDQoNCiMgQ29uY2x1c2lvbiB7LX0NCk15IGNvbmNsdXNpb25zIGFyZSAuLi4gIFJlZmVyIGJhY2sgdG8gYSBmb3JtdWxhIG9yIGxvY2F0aW9uIGluIHRoaXMgZG9jdW1lbnQ6IFtFcXVhdGlvbiAxXSgjZXExKQ0KDQojIFJlZmVyZW5jZXMgey19DQo6OjogeyNyMX0NCjEuIEhhcnRtYW4sIEIuICgyMDI2KSBCYXNpYyBOb3RlYm9vayBUZW1wbGF0ZS4gKGh0dHBzOi8vZ2l0aHViLmNvbS9iaGFydG1hbjIvbWJhZHRvb2xzL2Jsb2IvbWFpbi9ub3RlYm9vay9CYXNpYyUyME5vdGVib29rJTIwVGVtcGxhdGUuUm1kKQ0KDQo=</div>
+<div id="rmd-source-code">LS0tCnRpdGxlOiBCYXNpYyBOb3RlYm9vayBUZW1wbGF0ZQphdXRob3I6CiAgbmFtZTogQnJ1Y2UgSGFydG1hbgogIGFmZmlsaWF0aW9uOiBVbml2ZXJzaXR5IG9mIFN0LiBGcmFuY2lzCmRhdGU6IDIwMjYtMDktMjggUmV2aXNlZCBgciBTeXMudGltZSgpYApvdXRwdXQ6IAogIGh0bWxfbm90ZWJvb2s6CiAgICB0b2M6IFRSVUUKICAgIHRvY19mbG9hdDogVFJVRQogICAgdGhlbWU6IHVuaXRlZAogICAgaGlnaGxpZ2h0OiB0YW5nbwphYnN0cmFjdDogfAogIFRoaXMgaXMgYSBnb29kIG5vdGVib29rIHRlbXBsYXRlIHRvIHN0YXJ0IHdpdGguIAotLS0KCiMgSW50cm9kdWN0aW9uIHstfQpIZXJlIHdyaXRlIHdoYXQgeW91IGFyZSBnb2luZyB0byBkby4gQWRkIGEgcmVmZXJlbmNlOiBbKEhhcnRtYW4sIDIwMDQpXSgjcjEpLiAKClVzZSAnIyAnIGF0IGJlZ2lubmluZyBvZiBhIGxpbmUgdG8gbWFrZSBhIG5ldyBoZWFkZXIgKG5vdGUgdGhlIHNwYWNlIGFmdGVyIHRoZSAnIycpLgoKIyBQYWNrYWdlcyB7LX0KKipZb3Ugb25seSBuZWVkIHRvIGRvIHRoaXMgb25jZSBpbiB0aGUgdGVybS4qKiAKVGhlIGBwYWtgIHBhY2thZ2UgZm9yIG1hbmFnaW5nIHBhY2thZ2VzIHdpbGwgYmUgaW5zdGFsbGVkLCBpZiB5b3UgaGF2ZSBub3QgYWxyZWFkeSBkb25lIHNvLiAKCmBgYHtyfQojIGFsbG93IHBhY2thZ2UgaW5zdGFsbGF0aW9uIGZyb20gYWxsIHNvdXJjZXMKaWYoISgicGFrIiAlaW4lIGluc3RhbGxlZC5wYWNrYWdlcygpKSkgaW5zdGFsbC5wYWNrYWdlcygicGFrIikKYGBgCgoqKldlIG9ubHkgbmVlZCB0byBkbyB0aGlzIG9uY2UsIGFmdGVyIHdlIGRvIHRoZSBhYm92ZS4gKiogCldlIGluc3RhbGwgcGFja2FnZSBgbWJhZHRvb2xzYCBmcm9tIEdpdEh1YiwgdXNpbmcgdGhlIGBwYWtgIGZ1bmN0aW9uLiBUaGlzIHBhY2thZ2UgaXMgdXNlZCBpbiBVU0YncyBNQkFEIGNvdXJzZXMgYW5kIGlzIG5vdCBvbiBDUkFOLiAKYGBge3J9CiMgaW5zdGFsbCBtYmFkdG9vbHMgZnJvbSBnaXRodWIKcGFrOjpwYWsoImJoYXJ0bWFuMi9tYmFkdG9vbHMiKSAjIGlmIGl0J3MgYWxyZWFkeSB1cCB0byBkYXRlIG5vdGhpbmcgd2lsbCBoYXBwZW4KYGBgCgoqKlVzZSB0aGlzIGNodW5rIGluIGV2ZXJ5IG5ldyBub3RlYm9vayEhKiogCk1ha2UgdGhlIGBtYmFkdG9vbHNgIHBhY2thZ2UgYXZhaWxhYmxlIHRvIHRoZSBub3RlYm9vay4gSXQgbG9hZHMgc2V2ZXJhbCBvdGhlciBwYWNrZ2VzIHd3ZSB3aWxsIHVzZSBmcmVxdWVudGx5LgpgYGB7ciBpbmNsdWRlPUZBTFNFCn0KbGlicmFyeShtYmFkdG9vbHMsIHF1aWV0bHk9VFJVRSkKYGBgCgojIERhdGEgey19CkhlcmUgd2UgZ2V0IHRoZSBkYXRhIHVzaW5nICpJbXBvcnQgRGF0YXNldCogYnV0dG9uIG9yIGZyb20gYSBwYWNrYWdlIGxpa2UgSVNMUjIuCgojIERhdGEgRGVzY3JpcHRpb24gey19CkRlc2NyaWJlIHRoZSBkYXRhIHVzaW5nIHNpbXBsZSBkaXNwbGF5LCBvciBgc2tpbSgpYC4gWW91IG1pZ2h0IHdhbnQgYGdsaW1wc2UoKWAgdG8gc2VlIGp1c3QgdGhlIGNvbHVtbnMgYW5kIGEgc2hvcnQgc2FtcGxlLgoKIyBSZXNlYXJjaCBQcm9ibGVtIHstfQpTdGF0ZSB0aGUgcHJvYmxlbSB5b3Ugd2lsbCBzb2x2ZS4gVGhpcyBjb3VsZCBhZmZlY3QgaG93IHlvdSBuZWVkIHRvIHdyYW5nbGUgdGhlIGRhdGEuCgojIERhdGEgV3JhbmdsaW5nIHstfQpNYWtlIGNoYW5nZXMgdG8gdGhlIGRhdGEgdG8gcHJlcGFyZSBpdCBmb3IgYW5hbHlzaXMuCgojIERhdGEgVmlzdWFsaXphdGlvbgpHcmFwaGljIGRpc3BsYXlzIG9mIGRhdGEgc3VjaCBhcyBwYWlycyBwbG90LgoKIyBBbmFseXNpcyB7LX0KRXhwbGFpbiB3aGF0IGFuYWx5c2lzIHlvdSBhcmUgZG9pbmcuIEFkZCBhIGZvcm11bGEgaW4gbWF0aCBub3RhdGlvbiBsaWtlIHRoaXM6Cgo6OjogeyNlcTF9CiQkRSA9IG1jXjJcaHNwYWNlezEwMHB0fSAoMSkkJAoKIyMgQW5hbHlzaXMgU2VjdGlvbiB7LX0KQW4gZXh0ZW5zaW9uIG9mIHRoZSBhbmFseXNpcy4gTm90aWNlICcjIyAnLCB0d28gIyMgYW5kIHNwYWNlIGZvciBoZWFkZXIgbGV2ZWwgMi4KCj4gQmxvY2txdW90ZSB0ZXh0IGNvcGllZCBmcm9tIHRoZSB0ZXh0IG9yIGFuIGFydGljbGUKCiMgQ29uY2x1c2lvbiB7LX0KTXkgY29uY2x1c2lvbnMgYXJlIC4uLiAgUmVmZXIgYmFjayB0byBhIGZvcm11bGEgb3IgbG9jYXRpb24gaW4gdGhpcyBkb2N1bWVudDogW0VxdWF0aW9uIDFdKCNlcTEpCgojIFJlZmVyZW5jZXMgey19Cjo6OiB7cmVmZXJlbmNlLWJsb2NrfQpbXXsjcjF9IAoxLiBIYXJ0bWFuLCBCLiAoMjAyNikgQmFzaWMgTm90ZWJvb2sgVGVtcGxhdGUuIChodHRwczovL2dpdGh1Yi5jb20vYmhhcnRtYW4yL21iYWR0b29scy9ibG9iL21haW4vbm90ZWJvb2svQmFzaWMlMjBOb3RlYm9vayUyMFRlbXBsYXRlLlJtZCkKCjo6Og==</div>
 
 
 </div>

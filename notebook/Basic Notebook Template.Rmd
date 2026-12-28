@@ -3,7 +3,7 @@ title: Basic Notebook Template
 author:
   name: Bruce Hartman
   affiliation: University of St. Francis
-date: 2026-09-28 Revised `r lubridate::now() %>% format_ISO8601()`
+date: 2026-09-28 Revised `r Sys.time()`
 output: 
   html_notebook:
     toc: TRUE
@@ -37,7 +37,8 @@ pak::pak("bhartman2/mbadtools") # if it's already up to date nothing will happen
 
 **Use this chunk in every new notebook!!** 
 Make the `mbadtools` package available to the notebook. It loads several other packges wwe will use frequently.
-```{r}
+```{r include=FALSE
+}
 library(mbadtools, quietly=TRUE)
 ```
 
@@ -61,7 +62,7 @@ Explain what analysis you are doing. Add a formula in math notation like this:
 
 ::: {#eq1}
 $$E = mc^2\hspace{100pt} (1)$$
-
+:::
 ## Analysis Section {-}
 An extension of the analysis. Notice '## ', two ## and space for header level 2.
 
@@ -71,6 +72,8 @@ An extension of the analysis. Notice '## ', two ## and space for header level 2.
 My conclusions are ...  Refer back to a formula or location in this document: [Equation 1](#eq1)
 
 # References {-}
-::: {#r1}
+::: {reference-block}
+[]{#r1} 
 1. Hartman, B. (2026) Basic Notebook Template. (https://github.com/bhartman2/mbadtools/blob/main/notebook/Basic%20Notebook%20Template.Rmd)
 
+:::
