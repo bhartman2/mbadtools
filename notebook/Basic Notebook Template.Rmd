@@ -37,8 +37,7 @@ pak::pak("bhartman2/mbadtools") # if it's already up to date nothing will happen
 
 **Use this chunk in every new notebook!!** 
 Make the `mbadtools` package available to the notebook. It loads several other packges wwe will use frequently.
-```{r include=FALSE
-}
+```{r results='hide'}
 library(mbadtools, quietly=TRUE)
 ```
 

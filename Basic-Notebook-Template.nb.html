@@ -2978,7 +2978,7 @@ border-radius: 0px;
 <h4 class="author">Bruce Hartman</h4>
 <address class="author_afil">
 University of St. Francis<br><h4 class="date">2026-09-28 Revised
-2026-12-28 10:05:17.25879</h4>
+2026-12-28 10:11:18.67965</h4>
 <div class="abstract">
 <p class="abstract">Abstract</p>
 <p>This is a good notebook template to start with.</p>
@@ -3017,19 +3017,147 @@ courses and is not on CRAN.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># install mbadtools from github</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">&quot;bhartman2/mbadtools&quot;</span>) <span class="co"># if it&#39;s already up to date nothing will happen</span></span></code></pre></div>
 <!-- rnb-source-end -->
-<!-- rnb-message-begin eyJkYXRhIjoiXHLihLkgTG9hZGluZyBtZXRhZGF0YSBkYXRhYmFzZVxyXHLinJQgTG9hZGluZyBtZXRhZGF0YSBkYXRhYmFzZSAuLi4gZG9uZVxyXG4gXG7ihpIgUGFja2FnZSBsaWJyYXJ5IGF0ICdDOlxcVXNlcnNcXGJydWNlXFxBcHBEYXRhXFxMb2NhbFxcUlxcd2luLWxpYnJhcnlcXDQuNicuXG7ihLkgTm8gZG93bmxvYWRzIGFyZSBuZWVkZWRcbuKclCAxIHBrZyArIDIxNCBkZXBzOiBrZXB0IDEyOCBbMjFzXVxuIn0= -->
+<!-- rnb-message-begin eyJkYXRhIjoiXHLihLkgTG9hZGluZyBtZXRhZGF0YSBkYXRhYmFzZVxyXHLinJQgTG9hZGluZyBtZXRhZGF0YSBkYXRhYmFzZSAuLi4gZG9uZVxyXG4gXG7ihpIgUGFja2FnZSBsaWJyYXJ5IGF0ICdDOlxcVXNlcnNcXGJydWNlXFxBcHBEYXRhXFxMb2NhbFxcUlxcd2luLWxpYnJhcnlcXDQuNicuXG7ihLkgTm8gZG93bmxvYWRzIGFyZSBuZWVkZWRcbuKclCAxIHBrZyArIDIxNCBkZXBzOiBrZXB0IDEyOCBbMTUuOHNdXG4ifQ== -->
 <pre><code>ℹ Loading metadata database✔ Loading metadata database ... done
  
 → Package library at &#39;C:\Users\bruce\AppData\Local\R\win-library\4.6&#39;.
 ℹ No downloads are needed
-✔ 1 pkg + 214 deps: kept 128 [21s]</code></pre>
+✔ 1 pkg + 214 deps: kept 128 [15.8s]</code></pre>
 <!-- rnb-message-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
 <p><strong>Use this chunk in every new notebook!!</strong> Make the
 <code>mbadtools</code> package available to the notebook. It loads
-several other packges wwe will use frequently.
-<code>{r include=FALSE } library(mbadtools, quietly=TRUE)</code></p>
+several other packges wwe will use frequently.</p>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-source-begin eyJkYXRhIjoibGlicmFyeShtYmFkdG9vbHMsIHF1aWV0bHk9VFJVRSkifQ== -->
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">library</span>(mbadtools, <span class="at">quietly=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<!-- rnb-source-end -->
+<!-- rnb-message-begin eyJkYXRhIjoi4pSA4pSAIEF0dGFjaGluZyBjb3JlIHRpZHl2ZXJzZSBwYWNrYWdlcyDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAgdGlkeXZlcnNlIDIuMC4wIOKUgOKUgFxu4pyUIGRwbHlyICAgICAxLjIuMSAgICAg4pyUIHJlYWRyICAgICAyLjIuMFxu4pyUIGZvcmNhdHMgICAxLjAuMSAgICAg4pyUIHN0cmluZ3IgICAxLjYuMFxu4pyUIGdncGxvdDIgICA0LjAuMyAgICAg4pyUIHRpYmJsZSAgICAzLjMuMVxu4pyUIGx1YnJpZGF0ZSAxLjkuNSAgICAg4pyUIHRpZHlyICAgICAxLjMuMlxu4pyUIHB1cnJyICAgICAxLjIuMiAgICAgXG7ilIDilIAgQ29uZmxpY3RzIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCB0aWR5dmVyc2VfY29uZmxpY3RzKCkg4pSA4pSAXG7inJYgZHBseXI6OmZpbHRlcigpIG1hc2tzIHN0YXRzOjpmaWx0ZXIoKVxu4pyWIGRwbHlyOjpsYWcoKSAgICBtYXNrcyBzdGF0czo6bGFnKClcbuKEuSBVc2UgdGhlIGNvbmZsaWN0ZWQgcGFja2FnZSAoPGh0dHA6Ly9jb25mbGljdGVkLnItbGliLm9yZy8+KSB0byBmb3JjZSBhbGwgY29uZmxpY3RzIHRvIGJlY29tZSBlcnJvcnNcbuKUgOKUgCBBdHRhY2hpbmcgcGFja2FnZXMg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAIHRpZHltb2RlbHMgMS41LjAg4pSA4pSAXG5cbuKclCBicm9vbSAgICAgICAgMS4wLjEzICAgICDinJQgcnNhbXBsZSAgICAgIDEuMy4yIFxu4pyUIGRpYWxzICAgICAgICAxLjQuNCAgICAgIOKclCB0YWlsb3IgICAgICAgMC4xLjAgXG7inJQgaW5mZXIgICAgICAgIDEuMS4wICAgICAg4pyUIHR1bmUgICAgICAgICAyLjEuMCBcbuKclCBtb2RlbGRhdGEgICAgMS41LjEgICAgICDinJQgd29ya2Zsb3dzICAgIDEuMy4wIFxu4pyUIHBhcnNuaXAgICAgICAxLjYuMCAgICAgIOKclCB3b3JrZmxvd3NldHMgMS4xLjEgXG7inJQgcmVjaXBlcyAgICAgIDEuMy4zICAgICAg4pyUIHlhcmRzdGljayAgICAxLjQuMCBcblxu4pSA4pSAIENvbmZsaWN0cyDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAgdGlkeW1vZGVsc19jb25mbGljdHMoKSDilIDilIBcbuKcliBzY2FsZXM6OmRpc2NhcmQoKSBtYXNrcyBwdXJycjo6ZGlzY2FyZCgpXG7inJYgZHBseXI6OmZpbHRlcigpICAgbWFza3Mgc3RhdHM6OmZpbHRlcigpXG7inJYgcmVjaXBlczo6Zml4ZWQoKSAgbWFza3Mgc3RyaW5ncjo6Zml4ZWQoKVxu4pyWIGRwbHlyOjpsYWcoKSAgICAgIG1hc2tzIHN0YXRzOjpsYWcoKVxu4pyWIHlhcmRzdGljazo6c3BlYygpIG1hc2tzIHJlYWRyOjpzcGVjKClcbuKcliByZWNpcGVzOjpzdGVwKCkgICBtYXNrcyBzdGF0czo6c3RlcCgpXG5cblJlZ2lzdGVyZWQgUzMgbWV0aG9kIG92ZXJ3cml0dGVuIGJ5ICdnZ2ZvcnRpZnknOlxuICBtZXRob2QgICAgICAgICAgZnJvbSAgIFxuICBhdXRvcGxvdC5nbG1uZXQgcGFyc25pcFxuXG5cbkF0dGFjaGluZyBwYWNrYWdlOiAnY2FyJ1xuXG5cblRoZSBmb2xsb3dpbmcgb2JqZWN0IGlzIG1hc2tlZCBmcm9tICdwYWNrYWdlOmRwbHlyJzpcblxuICAgIHJlY29kZVxuXG5cblRoZSBmb2xsb3dpbmcgb2JqZWN0IGlzIG1hc2tlZCBmcm9tICdwYWNrYWdlOnB1cnJyJzpcblxuICAgIHNvbWVcblxuXG5cbkF0dGFjaGluZyBwYWNrYWdlOiAnem9vJ1xuXG5cblRoZSBmb2xsb3dpbmcgb2JqZWN0cyBhcmUgbWFza2VkIGZyb20gJ3BhY2thZ2U6YmFzZSc6XG5cbiAgICBhcy5EYXRlLCBhcy5EYXRlLm51bWVyaWNcblxuXG5cbkF0dGFjaGluZyBwYWNrYWdlOiAnTWF0cml4J1xuXG5cblRoZSBmb2xsb3dpbmcgb2JqZWN0cyBhcmUgbWFza2VkIGZyb20gJ3BhY2thZ2U6dGlkeXInOlxuXG4gICAgZXhwYW5kLCBwYWNrLCB1bnBhY2tcblxuXG5cbkF0dGFjaGluZyBwYWNrYWdlOiAnTUFTUydcblxuXG5UaGUgZm9sbG93aW5nIG9iamVjdCBpcyBtYXNrZWQgZnJvbSAncGFja2FnZTpwYXRjaHdvcmsnOlxuXG4gICAgYXJlYVxuXG5cblRoZSBmb2xsb3dpbmcgb2JqZWN0IGlzIG1hc2tlZCBmcm9tICdwYWNrYWdlOmRwbHlyJzpcblxuICAgIHNlbGVjdFxuXG5cblxuQXR0YWNoaW5nIHBhY2thZ2U6ICdzdHJ1Y2NoYW5nZSdcblxuXG5UaGUgZm9sbG93aW5nIG9iamVjdCBpcyBtYXNrZWQgZnJvbSAncGFja2FnZTpzdHJpbmdyJzpcblxuICAgIGJvdW5kYXJ5XG5cblxuXG5BdHRhY2hpbmcgcGFja2FnZTogJ3ZhcnMnXG5cblxuVGhlIGZvbGxvd2luZyBvYmplY3RzIGFyZSBtYXNrZWQgZnJvbSAncGFja2FnZTpidmFydG9vbHMnOlxuXG4gICAgZmV2ZCwgaXJmXG5cblxuXG5BdHRhY2hpbmcgcGFja2FnZTogJ3ZpcCdcblxuXG5UaGUgZm9sbG93aW5nIG9iamVjdCBpcyBtYXNrZWQgZnJvbSAncGFja2FnZTp1dGlscyc6XG5cbiAgICB2aVxuXG5cblxuQXR0YWNoaW5nIHBhY2thZ2U6ICdwZHAnXG5cblxuVGhlIGZvbGxvd2luZyBvYmplY3QgaXMgbWFza2VkIGZyb20gJ3BhY2thZ2U6cHVycnInOlxuXG4gICAgcGFydGlhbFxuXG5cblxuQXR0YWNoaW5nIHBhY2thZ2U6ICdwcmUnXG5cblxuVGhlIGZvbGxvd2luZyBvYmplY3QgaXMgbWFza2VkIGZyb20gJ3BhY2thZ2U6ZHBseXInOlxuXG4gICAgZXhwbGFpblxuIn0= -->
+<pre><code>── Attaching core tidyverse packages ──────────────────────────────────────────────────────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────────────────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors
+── Attaching packages ────────────────────────────────────────────────────────────────────────────────────── tidymodels 1.5.0 ──
+
+✔ broom        1.0.13     ✔ rsample      1.3.2 
+✔ dials        1.4.4      ✔ tailor       0.1.0 
+✔ infer        1.1.0      ✔ tune         2.1.0 
+✔ modeldata    1.5.1      ✔ workflows    1.3.0 
+✔ parsnip      1.6.0      ✔ workflowsets 1.1.1 
+✔ recipes      1.3.3      ✔ yardstick    1.4.0 
+
+── Conflicts ───────────────────────────────────────────────────────────────────────────────────────── tidymodels_conflicts() ──
+✖ scales::discard() masks purrr::discard()
+✖ dplyr::filter()   masks stats::filter()
+✖ recipes::fixed()  masks stringr::fixed()
+✖ dplyr::lag()      masks stats::lag()
+✖ yardstick::spec() masks readr::spec()
+✖ recipes::step()   masks stats::step()
+
+Registered S3 method overwritten by &#39;ggfortify&#39;:
+  method          from   
+  autoplot.glmnet parsnip
+
+
+Attaching package: &#39;car&#39;
+
+
+The following object is masked from &#39;package:dplyr&#39;:
+
+    recode
+
+
+The following object is masked from &#39;package:purrr&#39;:
+
+    some
+
+
+
+Attaching package: &#39;zoo&#39;
+
+
+The following objects are masked from &#39;package:base&#39;:
+
+    as.Date, as.Date.numeric
+
+
+
+Attaching package: &#39;Matrix&#39;
+
+
+The following objects are masked from &#39;package:tidyr&#39;:
+
+    expand, pack, unpack
+
+
+
+Attaching package: &#39;MASS&#39;
+
+
+The following object is masked from &#39;package:patchwork&#39;:
+
+    area
+
+
+The following object is masked from &#39;package:dplyr&#39;:
+
+    select
+
+
+
+Attaching package: &#39;strucchange&#39;
+
+
+The following object is masked from &#39;package:stringr&#39;:
+
+    boundary
+
+
+
+Attaching package: &#39;vars&#39;
+
+
+The following objects are masked from &#39;package:bvartools&#39;:
+
+    fevd, irf
+
+
+
+Attaching package: &#39;vip&#39;
+
+
+The following object is masked from &#39;package:utils&#39;:
+
+    vi
+
+
+
+Attaching package: &#39;pdp&#39;
+
+
+The following object is masked from &#39;package:purrr&#39;:
+
+    partial
+
+
+
+Attaching package: &#39;pre&#39;
+
+
+The following object is masked from &#39;package:dplyr&#39;:
+
+    explain</code></pre>
+<!-- rnb-message-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
 </div>
 <div id="data" class="section level1 unnumbered">
 <h1 class="unnumbered">Data</h1>
@@ -3061,6 +3189,7 @@ wrangle the data.</p>
 like this:</p>
 <div id="eq1">
 <p><span class="math display">\[E = mc^2\hspace{100pt} (1)\]</span></p>
+</div>
 <div id="analysis-section" class="section level2 unnumbered">
 <h2 class="unnumbered">Analysis Section</h2>
 <p>An extension of the analysis. Notice ‘##’, two ## and space for
@@ -3068,6 +3197,7 @@ header level 2.</p>
 <blockquote>
 <p>Blockquote text copied from the text or an article</p>
 </blockquote>
+</div>
 </div>
 <div id="conclusion" class="section level1 unnumbered">
 <h1 class="unnumbered">Conclusion</h1>
@@ -3082,10 +3212,8 @@ document: <a href="#eq1">Equation 1</a></p>
 </div>
 <!-- rnb-text-end -->
 </div>
-</div>
-</div>
 
-<div id="rmd-source-code">LS0tCnRpdGxlOiBCYXNpYyBOb3RlYm9vayBUZW1wbGF0ZQphdXRob3I6CiAgbmFtZTogQnJ1Y2UgSGFydG1hbgogIGFmZmlsaWF0aW9uOiBVbml2ZXJzaXR5IG9mIFN0LiBGcmFuY2lzCmRhdGU6IDIwMjYtMDktMjggUmV2aXNlZCBgciBTeXMudGltZSgpYApvdXRwdXQ6IAogIGh0bWxfbm90ZWJvb2s6CiAgICB0b2M6IFRSVUUKICAgIHRvY19mbG9hdDogVFJVRQogICAgdGhlbWU6IHVuaXRlZAogICAgaGlnaGxpZ2h0OiB0YW5nbwphYnN0cmFjdDogfAogIFRoaXMgaXMgYSBnb29kIG5vdGVib29rIHRlbXBsYXRlIHRvIHN0YXJ0IHdpdGguIAotLS0KCiMgSW50cm9kdWN0aW9uIHstfQpIZXJlIHdyaXRlIHdoYXQgeW91IGFyZSBnb2luZyB0byBkby4gQWRkIGEgcmVmZXJlbmNlOiBbKEhhcnRtYW4sIDIwMDQpXSgjcjEpLiAKClVzZSAnIyAnIGF0IGJlZ2lubmluZyBvZiBhIGxpbmUgdG8gbWFrZSBhIG5ldyBoZWFkZXIgKG5vdGUgdGhlIHNwYWNlIGFmdGVyIHRoZSAnIycpLgoKIyBQYWNrYWdlcyB7LX0KKipZb3Ugb25seSBuZWVkIHRvIGRvIHRoaXMgb25jZSBpbiB0aGUgdGVybS4qKiAKVGhlIGBwYWtgIHBhY2thZ2UgZm9yIG1hbmFnaW5nIHBhY2thZ2VzIHdpbGwgYmUgaW5zdGFsbGVkLCBpZiB5b3UgaGF2ZSBub3QgYWxyZWFkeSBkb25lIHNvLiAKCmBgYHtyfQojIGFsbG93IHBhY2thZ2UgaW5zdGFsbGF0aW9uIGZyb20gYWxsIHNvdXJjZXMKaWYoISgicGFrIiAlaW4lIGluc3RhbGxlZC5wYWNrYWdlcygpKSkgaW5zdGFsbC5wYWNrYWdlcygicGFrIikKYGBgCgoqKldlIG9ubHkgbmVlZCB0byBkbyB0aGlzIG9uY2UsIGFmdGVyIHdlIGRvIHRoZSBhYm92ZS4gKiogCldlIGluc3RhbGwgcGFja2FnZSBgbWJhZHRvb2xzYCBmcm9tIEdpdEh1YiwgdXNpbmcgdGhlIGBwYWtgIGZ1bmN0aW9uLiBUaGlzIHBhY2thZ2UgaXMgdXNlZCBpbiBVU0YncyBNQkFEIGNvdXJzZXMgYW5kIGlzIG5vdCBvbiBDUkFOLiAKYGBge3J9CiMgaW5zdGFsbCBtYmFkdG9vbHMgZnJvbSBnaXRodWIKcGFrOjpwYWsoImJoYXJ0bWFuMi9tYmFkdG9vbHMiKSAjIGlmIGl0J3MgYWxyZWFkeSB1cCB0byBkYXRlIG5vdGhpbmcgd2lsbCBoYXBwZW4KYGBgCgoqKlVzZSB0aGlzIGNodW5rIGluIGV2ZXJ5IG5ldyBub3RlYm9vayEhKiogCk1ha2UgdGhlIGBtYmFkdG9vbHNgIHBhY2thZ2UgYXZhaWxhYmxlIHRvIHRoZSBub3RlYm9vay4gSXQgbG9hZHMgc2V2ZXJhbCBvdGhlciBwYWNrZ2VzIHd3ZSB3aWxsIHVzZSBmcmVxdWVudGx5LgpgYGB7ciBpbmNsdWRlPUZBTFNFCn0KbGlicmFyeShtYmFkdG9vbHMsIHF1aWV0bHk9VFJVRSkKYGBgCgojIERhdGEgey19CkhlcmUgd2UgZ2V0IHRoZSBkYXRhIHVzaW5nICpJbXBvcnQgRGF0YXNldCogYnV0dG9uIG9yIGZyb20gYSBwYWNrYWdlIGxpa2UgSVNMUjIuCgojIERhdGEgRGVzY3JpcHRpb24gey19CkRlc2NyaWJlIHRoZSBkYXRhIHVzaW5nIHNpbXBsZSBkaXNwbGF5LCBvciBgc2tpbSgpYC4gWW91IG1pZ2h0IHdhbnQgYGdsaW1wc2UoKWAgdG8gc2VlIGp1c3QgdGhlIGNvbHVtbnMgYW5kIGEgc2hvcnQgc2FtcGxlLgoKIyBSZXNlYXJjaCBQcm9ibGVtIHstfQpTdGF0ZSB0aGUgcHJvYmxlbSB5b3Ugd2lsbCBzb2x2ZS4gVGhpcyBjb3VsZCBhZmZlY3QgaG93IHlvdSBuZWVkIHRvIHdyYW5nbGUgdGhlIGRhdGEuCgojIERhdGEgV3JhbmdsaW5nIHstfQpNYWtlIGNoYW5nZXMgdG8gdGhlIGRhdGEgdG8gcHJlcGFyZSBpdCBmb3IgYW5hbHlzaXMuCgojIERhdGEgVmlzdWFsaXphdGlvbgpHcmFwaGljIGRpc3BsYXlzIG9mIGRhdGEgc3VjaCBhcyBwYWlycyBwbG90LgoKIyBBbmFseXNpcyB7LX0KRXhwbGFpbiB3aGF0IGFuYWx5c2lzIHlvdSBhcmUgZG9pbmcuIEFkZCBhIGZvcm11bGEgaW4gbWF0aCBub3RhdGlvbiBsaWtlIHRoaXM6Cgo6OjogeyNlcTF9CiQkRSA9IG1jXjJcaHNwYWNlezEwMHB0fSAoMSkkJAoKIyMgQW5hbHlzaXMgU2VjdGlvbiB7LX0KQW4gZXh0ZW5zaW9uIG9mIHRoZSBhbmFseXNpcy4gTm90aWNlICcjIyAnLCB0d28gIyMgYW5kIHNwYWNlIGZvciBoZWFkZXIgbGV2ZWwgMi4KCj4gQmxvY2txdW90ZSB0ZXh0IGNvcGllZCBmcm9tIHRoZSB0ZXh0IG9yIGFuIGFydGljbGUKCiMgQ29uY2x1c2lvbiB7LX0KTXkgY29uY2x1c2lvbnMgYXJlIC4uLiAgUmVmZXIgYmFjayB0byBhIGZvcm11bGEgb3IgbG9jYXRpb24gaW4gdGhpcyBkb2N1bWVudDogW0VxdWF0aW9uIDFdKCNlcTEpCgojIFJlZmVyZW5jZXMgey19Cjo6OiB7cmVmZXJlbmNlLWJsb2NrfQpbXXsjcjF9IAoxLiBIYXJ0bWFuLCBCLiAoMjAyNikgQmFzaWMgTm90ZWJvb2sgVGVtcGxhdGUuIChodHRwczovL2dpdGh1Yi5jb20vYmhhcnRtYW4yL21iYWR0b29scy9ibG9iL21haW4vbm90ZWJvb2svQmFzaWMlMjBOb3RlYm9vayUyMFRlbXBsYXRlLlJtZCkKCjo6Og==</div>
+<div id="rmd-source-code">LS0tCnRpdGxlOiBCYXNpYyBOb3RlYm9vayBUZW1wbGF0ZQphdXRob3I6CiAgbmFtZTogQnJ1Y2UgSGFydG1hbgogIGFmZmlsaWF0aW9uOiBVbml2ZXJzaXR5IG9mIFN0LiBGcmFuY2lzCmRhdGU6IDIwMjYtMDktMjggUmV2aXNlZCBgciBTeXMudGltZSgpYApvdXRwdXQ6IAogIGh0bWxfbm90ZWJvb2s6CiAgICB0b2M6IFRSVUUKICAgIHRvY19mbG9hdDogVFJVRQogICAgdGhlbWU6IHVuaXRlZAogICAgaGlnaGxpZ2h0OiB0YW5nbwphYnN0cmFjdDogfAogIFRoaXMgaXMgYSBnb29kIG5vdGVib29rIHRlbXBsYXRlIHRvIHN0YXJ0IHdpdGguIAotLS0KCiMgSW50cm9kdWN0aW9uIHstfQpIZXJlIHdyaXRlIHdoYXQgeW91IGFyZSBnb2luZyB0byBkby4gQWRkIGEgcmVmZXJlbmNlOiBbKEhhcnRtYW4sIDIwMDQpXSgjcjEpLiAKClVzZSAnIyAnIGF0IGJlZ2lubmluZyBvZiBhIGxpbmUgdG8gbWFrZSBhIG5ldyBoZWFkZXIgKG5vdGUgdGhlIHNwYWNlIGFmdGVyIHRoZSAnIycpLgoKIyBQYWNrYWdlcyB7LX0KKipZb3Ugb25seSBuZWVkIHRvIGRvIHRoaXMgb25jZSBpbiB0aGUgdGVybS4qKiAKVGhlIGBwYWtgIHBhY2thZ2UgZm9yIG1hbmFnaW5nIHBhY2thZ2VzIHdpbGwgYmUgaW5zdGFsbGVkLCBpZiB5b3UgaGF2ZSBub3QgYWxyZWFkeSBkb25lIHNvLiAKCmBgYHtyfQojIGFsbG93IHBhY2thZ2UgaW5zdGFsbGF0aW9uIGZyb20gYWxsIHNvdXJjZXMKaWYoISgicGFrIiAlaW4lIGluc3RhbGxlZC5wYWNrYWdlcygpKSkgaW5zdGFsbC5wYWNrYWdlcygicGFrIikKYGBgCgoqKldlIG9ubHkgbmVlZCB0byBkbyB0aGlzIG9uY2UsIGFmdGVyIHdlIGRvIHRoZSBhYm92ZS4gKiogCldlIGluc3RhbGwgcGFja2FnZSBgbWJhZHRvb2xzYCBmcm9tIEdpdEh1YiwgdXNpbmcgdGhlIGBwYWtgIGZ1bmN0aW9uLiBUaGlzIHBhY2thZ2UgaXMgdXNlZCBpbiBVU0YncyBNQkFEIGNvdXJzZXMgYW5kIGlzIG5vdCBvbiBDUkFOLiAKYGBge3J9CiMgaW5zdGFsbCBtYmFkdG9vbHMgZnJvbSBnaXRodWIKcGFrOjpwYWsoImJoYXJ0bWFuMi9tYmFkdG9vbHMiKSAjIGlmIGl0J3MgYWxyZWFkeSB1cCB0byBkYXRlIG5vdGhpbmcgd2lsbCBoYXBwZW4KYGBgCgoqKlVzZSB0aGlzIGNodW5rIGluIGV2ZXJ5IG5ldyBub3RlYm9vayEhKiogCk1ha2UgdGhlIGBtYmFkdG9vbHNgIHBhY2thZ2UgYXZhaWxhYmxlIHRvIHRoZSBub3RlYm9vay4gSXQgbG9hZHMgc2V2ZXJhbCBvdGhlciBwYWNrZ2VzIHd3ZSB3aWxsIHVzZSBmcmVxdWVudGx5LgpgYGB7ciByZXN1bHRzPSdoaWRlJ30KbGlicmFyeShtYmFkdG9vbHMsIHF1aWV0bHk9VFJVRSkKYGBgCgojIERhdGEgey19CkhlcmUgd2UgZ2V0IHRoZSBkYXRhIHVzaW5nICpJbXBvcnQgRGF0YXNldCogYnV0dG9uIG9yIGZyb20gYSBwYWNrYWdlIGxpa2UgSVNMUjIuCgojIERhdGEgRGVzY3JpcHRpb24gey19CkRlc2NyaWJlIHRoZSBkYXRhIHVzaW5nIHNpbXBsZSBkaXNwbGF5LCBvciBgc2tpbSgpYC4gWW91IG1pZ2h0IHdhbnQgYGdsaW1wc2UoKWAgdG8gc2VlIGp1c3QgdGhlIGNvbHVtbnMgYW5kIGEgc2hvcnQgc2FtcGxlLgoKIyBSZXNlYXJjaCBQcm9ibGVtIHstfQpTdGF0ZSB0aGUgcHJvYmxlbSB5b3Ugd2lsbCBzb2x2ZS4gVGhpcyBjb3VsZCBhZmZlY3QgaG93IHlvdSBuZWVkIHRvIHdyYW5nbGUgdGhlIGRhdGEuCgojIERhdGEgV3JhbmdsaW5nIHstfQpNYWtlIGNoYW5nZXMgdG8gdGhlIGRhdGEgdG8gcHJlcGFyZSBpdCBmb3IgYW5hbHlzaXMuCgojIERhdGEgVmlzdWFsaXphdGlvbgpHcmFwaGljIGRpc3BsYXlzIG9mIGRhdGEgc3VjaCBhcyBwYWlycyBwbG90LgoKIyBBbmFseXNpcyB7LX0KRXhwbGFpbiB3aGF0IGFuYWx5c2lzIHlvdSBhcmUgZG9pbmcuIEFkZCBhIGZvcm11bGEgaW4gbWF0aCBub3RhdGlvbiBsaWtlIHRoaXM6Cgo6OjogeyNlcTF9CiQkRSA9IG1jXjJcaHNwYWNlezEwMHB0fSAoMSkkJAo6OjoKIyMgQW5hbHlzaXMgU2VjdGlvbiB7LX0KQW4gZXh0ZW5zaW9uIG9mIHRoZSBhbmFseXNpcy4gTm90aWNlICcjIyAnLCB0d28gIyMgYW5kIHNwYWNlIGZvciBoZWFkZXIgbGV2ZWwgMi4KCj4gQmxvY2txdW90ZSB0ZXh0IGNvcGllZCBmcm9tIHRoZSB0ZXh0IG9yIGFuIGFydGljbGUKCiMgQ29uY2x1c2lvbiB7LX0KTXkgY29uY2x1c2lvbnMgYXJlIC4uLiAgUmVmZXIgYmFjayB0byBhIGZvcm11bGEgb3IgbG9jYXRpb24gaW4gdGhpcyBkb2N1bWVudDogW0VxdWF0aW9uIDFdKCNlcTEpCgojIFJlZmVyZW5jZXMgey19Cjo6OiB7cmVmZXJlbmNlLWJsb2NrfQpbXXsjcjF9IAoxLiBIYXJ0bWFuLCBCLiAoMjAyNikgQmFzaWMgTm90ZWJvb2sgVGVtcGxhdGUuIChodHRwczovL2dpdGh1Yi5jb20vYmhhcnRtYW4yL21iYWR0b29scy9ibG9iL21haW4vbm90ZWJvb2svQmFzaWMlMjBOb3RlYm9vayUyMFRlbXBsYXRlLlJtZCkKCjo6Og==</div>
 
 
 </div>
